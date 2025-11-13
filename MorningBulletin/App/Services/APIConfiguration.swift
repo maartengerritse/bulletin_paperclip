@@ -3,8 +3,8 @@ import Foundation
 // MARK: - API Configuration
 struct APIConfiguration {
     // MARK: - Google API
-    static let googleClientID = "YOUR_GOOGLE_CLIENT_ID" // Replace with your Google OAuth Client ID
-    static let googleRedirectURI = "com.googleusercontent.apps.YOUR_CLIENT_ID:/oauthredirect"
+    static let googleClientID = "934457464450-krmoglsd6a024a96no41rpm17mgek7k0.apps.googleusercontent.com"
+    static let googleRedirectURI = "com.googleusercontent.apps.934457464450-krmoglsd6a024a96no41rpm17mgek7k0:/oauthredirect"
 
     // MARK: - News API
     // Get your free API key from https://newsapi.org/
