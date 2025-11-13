@@ -39,7 +39,12 @@ struct NewSettingsView: View {
                         )
                             .tag(1)
 
-                        BulletinSettingsTab(appSettings: appSettings)
+                        BulletinSettingsTab(
+                            appSettings: appSettings,
+                            bulletinService: bulletinService,
+                            showingAuthError: $showingAuthError,
+                            authErrorMessage: $authErrorMessage
+                        )
                             .tag(2)
                     }
                     .tabViewStyle(.page(indexDisplayMode: .never))
@@ -375,10 +380,29 @@ struct SourceConnectionRow: View {
 // MARK: - Bulletin Settings Tab
 struct BulletinSettingsTab: View {
     @ObservedObject var appSettings: AppSettings
+    @ObservedObject var bulletinService: BulletinService
+    @Binding var showingAuthError: Bool
+    @Binding var authErrorMessage: String
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                // Google Account Section
+                Text("Connect Your Account")
+                    .font(.system(size: 20, weight: .semibold, design: .serif))
+                    .foregroundColor(Color(red: 0.15, green: 0.15, blue: 0.15))
+                    .padding(.bottom, 8)
+
+                GoogleAccountSection(
+                    bulletinService: bulletinService,
+                    showingAuthError: $showingAuthError,
+                    authErrorMessage: $authErrorMessage
+                )
+
+                Divider()
+                    .padding(.vertical, 8)
+
+                // Bulletin Sections
                 Text("Customize Your Bulletin")
                     .font(.system(size: 20, weight: .semibold, design: .serif))
                     .foregroundColor(Color(red: 0.15, green: 0.15, blue: 0.15))
