@@ -55,6 +55,9 @@ class BulletinService: ObservableObject {
         var newsArticles: [NewsArticle] = []
         var weather: WeatherInfo?
 
+        // Capture main actor values before task group
+        let location = defaultLocation
+
         // Fetch data from all services concurrently
         await withTaskGroup(of: Void.self) { group in
             // Fetch calendar events
@@ -87,7 +90,7 @@ class BulletinService: ObservableObject {
             // Fetch weather
             group.addTask {
                 do {
-                    weather = try await self.weatherService.fetchWeather(city: self.defaultLocation)
+                    weather = try await self.weatherService.fetchWeather(city: location)
                 } catch {
                     print("Failed to fetch weather: \(error)")
                     // Fallback to placeholder weather
@@ -97,7 +100,7 @@ class BulletinService: ObservableObject {
                         high: 22.0,
                         low: 15.0,
                         humidity: 65,
-                        location: self.defaultLocation
+                        location: location
                     )
                 }
             }
@@ -110,7 +113,7 @@ class BulletinService: ObservableObject {
             high: 22.0,
             low: 15.0,
             humidity: 65,
-            location: defaultLocation
+            location: location
         )
 
         let data = BulletinData(
