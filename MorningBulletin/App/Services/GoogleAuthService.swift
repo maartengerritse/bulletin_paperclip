@@ -10,6 +10,19 @@ class GoogleAuthService: NSObject, ObservableObject {
 
     private var authSession: ASWebAuthenticationSession?
 
+    // MARK: - Token Access (thread-safe)
+    nonisolated func getAccessToken() async -> String? {
+        await MainActor.run {
+            return self.accessToken
+        }
+    }
+
+    nonisolated func checkAuthentication() async -> Bool {
+        await MainActor.run {
+            return self.isAuthenticated
+        }
+    }
+
     // MARK: - Sign In
     func signIn() async throws {
         let scopes = [

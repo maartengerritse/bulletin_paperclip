@@ -10,7 +10,7 @@ class GmailService {
 
     // MARK: - Fetch Recent Emails
     func fetchRecentEmails(maxResults: Int = 10) async throws -> [EmailSummary] {
-        guard let accessToken = authService.accessToken else {
+        guard let accessToken = await authService.getAccessToken() else {
             throw GmailError.notAuthenticated
         }
 
@@ -63,7 +63,7 @@ class GmailService {
 
     // MARK: - Fetch Important Emails
     func fetchImportantEmails(maxResults: Int = 5) async throws -> [EmailSummary] {
-        guard let accessToken = authService.accessToken else {
+        guard let accessToken = await authService.getAccessToken() else {
             throw GmailError.notAuthenticated
         }
 

@@ -38,7 +38,8 @@ class BulletinService: ObservableObject {
             errorMessage = nil
         }
 
-        if useRealData && googleAuthService.isAuthenticated {
+        let isAuthenticated = await googleAuthService.checkAuthentication()
+        if useRealData && isAuthenticated {
             // Fetch real data from APIs
             await fetchRealBulletinData()
         } else {

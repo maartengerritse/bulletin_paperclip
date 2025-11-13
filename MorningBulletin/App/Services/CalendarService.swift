@@ -10,7 +10,7 @@ class CalendarService {
 
     // MARK: - Fetch Today's Events
     func fetchTodaysEvents() async throws -> [CalendarEvent] {
-        guard let accessToken = authService.accessToken else {
+        guard let accessToken = await authService.getAccessToken() else {
             throw CalendarError.notAuthenticated
         }
 
@@ -79,7 +79,7 @@ class CalendarService {
 
     // MARK: - Fetch Events for Date Range
     func fetchEvents(from startDate: Date, to endDate: Date) async throws -> [CalendarEvent] {
-        guard let accessToken = authService.accessToken else {
+        guard let accessToken = await authService.getAccessToken() else {
             throw CalendarError.notAuthenticated
         }
 
