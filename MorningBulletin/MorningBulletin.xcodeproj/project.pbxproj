@@ -20,7 +20,6 @@
 		A1000018 /* BulletinSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000017 /* BulletinSettings.swift */; };
 		A100001A /* NewSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000019 /* NewSettingsView.swift */; };
 		A100001C /* DateNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001B /* DateNavigator.swift */; };
-		BC5B0CBA2EC60A0800E4A1C7 /* FloatingAudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0CB92EC60A0800E4A1C7 /* FloatingAudioPlayer.swift */; };
 		A100001E /* SplashScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001D /* SplashScreen.swift */; };
 		A1000020 /* ImprovedFloatingPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001F /* ImprovedFloatingPlayer.swift */; };
 		A1000022 /* ImprovedBulletinView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000021 /* ImprovedBulletinView.swift */; };
@@ -28,6 +27,13 @@
 		A1000026 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000025 /* OnboardingView.swift */; };
 		A1000028 /* ImprovedSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000027 /* ImprovedSettingsView.swift */; };
 		A100002A /* EnhancedFloatingPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000029 /* EnhancedFloatingPlayer.swift */; };
+		BC5B0CBA2EC60A0800E4A1C7 /* FloatingAudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0CB92EC60A0800E4A1C7 /* FloatingAudioPlayer.swift */; };
+		BC5B0CC12EC61F8600E4A1C7 /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0CBC2EC61F8600E4A1C7 /* CalendarService.swift */; };
+		BC5B0CC22EC61F8600E4A1C7 /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0CC02EC61F8600E4A1C7 /* WeatherService.swift */; };
+		BC5B0CC32EC61F8600E4A1C7 /* GmailService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0CBD2EC61F8600E4A1C7 /* GmailService.swift */; };
+		BC5B0CC42EC61F8600E4A1C7 /* GoogleAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0CBE2EC61F8600E4A1C7 /* GoogleAuthService.swift */; };
+		BC5B0CC52EC61F8600E4A1C7 /* APIConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0CBB2EC61F8600E4A1C7 /* APIConfiguration.swift */; };
+		BC5B0CC62EC61F8600E4A1C7 /* NewsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0CBF2EC61F8600E4A1C7 /* NewsService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -44,7 +50,6 @@
 		A1000017 /* BulletinSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulletinSettings.swift; sourceTree = "<group>"; };
 		A1000019 /* NewSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewSettingsView.swift; sourceTree = "<group>"; };
 		A100001B /* DateNavigator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateNavigator.swift; sourceTree = "<group>"; };
-		BC5B0CB92EC60A0800E4A1C7 /* FloatingAudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingAudioPlayer.swift; sourceTree = "<group>"; };
 		A100001D /* SplashScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreen.swift; sourceTree = "<group>"; };
 		A100001F /* ImprovedFloatingPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImprovedFloatingPlayer.swift; sourceTree = "<group>"; };
 		A1000021 /* ImprovedBulletinView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImprovedBulletinView.swift; sourceTree = "<group>"; };
@@ -52,6 +57,13 @@
 		A1000025 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		A1000027 /* ImprovedSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImprovedSettingsView.swift; sourceTree = "<group>"; };
 		A1000029 /* EnhancedFloatingPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnhancedFloatingPlayer.swift; sourceTree = "<group>"; };
+		BC5B0CB92EC60A0800E4A1C7 /* FloatingAudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingAudioPlayer.swift; sourceTree = "<group>"; };
+		BC5B0CBB2EC61F8600E4A1C7 /* APIConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIConfiguration.swift; sourceTree = "<group>"; };
+		BC5B0CBC2EC61F8600E4A1C7 /* CalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarService.swift; sourceTree = "<group>"; };
+		BC5B0CBD2EC61F8600E4A1C7 /* GmailService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GmailService.swift; sourceTree = "<group>"; };
+		BC5B0CBE2EC61F8600E4A1C7 /* GoogleAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleAuthService.swift; sourceTree = "<group>"; };
+		BC5B0CBF2EC61F8600E4A1C7 /* NewsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsService.swift; sourceTree = "<group>"; };
+		BC5B0CC02EC61F8600E4A1C7 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -106,6 +118,12 @@
 		A1000014 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				BC5B0CBB2EC61F8600E4A1C7 /* APIConfiguration.swift */,
+				BC5B0CBC2EC61F8600E4A1C7 /* CalendarService.swift */,
+				BC5B0CBD2EC61F8600E4A1C7 /* GmailService.swift */,
+				BC5B0CBE2EC61F8600E4A1C7 /* GoogleAuthService.swift */,
+				BC5B0CBF2EC61F8600E4A1C7 /* NewsService.swift */,
+				BC5B0CC02EC61F8600E4A1C7 /* WeatherService.swift */,
 				A100000A /* BulletinService.swift */,
 				A100000C /* VoiceService.swift */,
 			);
@@ -217,6 +235,12 @@
 				A100001E /* SplashScreen.swift in Sources */,
 				A1000020 /* ImprovedFloatingPlayer.swift in Sources */,
 				A1000022 /* ImprovedBulletinView.swift in Sources */,
+				BC5B0CC12EC61F8600E4A1C7 /* CalendarService.swift in Sources */,
+				BC5B0CC22EC61F8600E4A1C7 /* WeatherService.swift in Sources */,
+				BC5B0CC32EC61F8600E4A1C7 /* GmailService.swift in Sources */,
+				BC5B0CC42EC61F8600E4A1C7 /* GoogleAuthService.swift in Sources */,
+				BC5B0CC52EC61F8600E4A1C7 /* APIConfiguration.swift in Sources */,
+				BC5B0CC62EC61F8600E4A1C7 /* NewsService.swift in Sources */,
 				A1000024 /* UserSettings.swift in Sources */,
 				A1000026 /* OnboardingView.swift in Sources */,
 				A1000028 /* ImprovedSettingsView.swift in Sources */,

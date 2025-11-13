@@ -8,7 +8,7 @@ struct APIConfiguration {
 
     // MARK: - News API
     // Get your free API key from https://newsapi.org/
-    static let newsAPIKey = "YOUR_NEWS_API_KEY"
+    static let newsAPIKey = "463b0827c59c41ce914fdc0e37d8c326"
     static let newsAPIBaseURL = "https://newsapi.org/v2"
 
     // MARK: - Weather API
