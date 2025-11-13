@@ -1,5 +1,6 @@
 import Foundation
 
+@MainActor
 class BulletinService: ObservableObject {
     @Published var bulletinData: BulletinData?
     @Published var isLoading = false
@@ -33,23 +34,17 @@ class BulletinService: ObservableObject {
 
     // MARK: - Fetch Bulletin Data
     func fetchBulletinData() async {
-        await MainActor.run {
-            isLoading = true
-            errorMessage = nil
-        }
+        isLoading = true
+        errorMessage = nil
 
-        let isAuthenticated = await googleAuthService.checkAuthentication()
-        if useRealData && isAuthenticated {
+        if useRealData && googleAuthService.isAuthenticated {
             // Fetch real data from APIs
             await fetchRealBulletinData()
         } else {
             // Return placeholder data
             let data = createPlaceholderData()
-
-            await MainActor.run {
-                bulletinData = data
-                isLoading = false
-            }
+            bulletinData = data
+            isLoading = false
         }
     }
 
@@ -125,10 +120,8 @@ class BulletinService: ObservableObject {
             weather: finalWeather
         )
 
-        await MainActor.run {
-            self.bulletinData = data
-            self.isLoading = false
-        }
+        self.bulletinData = data
+        self.isLoading = false
     }
 
     // MARK: - Toggle Real Data
@@ -147,10 +140,8 @@ class BulletinService: ObservableObject {
         try await googleAuthService.signIn()
 
         // Enable real data after successful sign in
-        await MainActor.run {
-            self.useRealData = true
-            UserDefaults.standard.set(true, forKey: "useRealData")
-        }
+        self.useRealData = true
+        UserDefaults.standard.set(true, forKey: "useRealData")
 
         // Fetch data after sign in
         await fetchBulletinData()
