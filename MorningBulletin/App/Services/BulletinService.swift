@@ -5,6 +5,32 @@ class BulletinService: ObservableObject {
     @Published var isLoading = false
     @Published var errorMessage: String?
 
+    // Services
+    let googleAuthService: GoogleAuthService
+    let calendarService: CalendarService
+    let gmailService: GmailService
+    let newsService: NewsService
+    let weatherService: WeatherService
+
+    // Settings
+    @Published var useRealData = false
+    @Published var defaultLocation = "London"
+
+    init() {
+        self.googleAuthService = GoogleAuthService()
+        self.calendarService = CalendarService(authService: googleAuthService)
+        self.gmailService = GmailService(authService: googleAuthService)
+        self.newsService = NewsService()
+        self.weatherService = WeatherService()
+
+        // Load saved authentication state
+        googleAuthService.loadSavedToken()
+
+        // Load user preference for real data
+        self.useRealData = UserDefaults.standard.bool(forKey: "useRealData")
+        self.defaultLocation = UserDefaults.standard.string(forKey: "defaultLocation") ?? "London"
+    }
+
     // MARK: - Fetch Bulletin Data
     func fetchBulletinData() async {
         await MainActor.run {
@@ -12,15 +38,132 @@ class BulletinService: ObservableObject {
             errorMessage = nil
         }
 
-        // Simulate network delay
-        try? await Task.sleep(nanoseconds: 1_000_000_000)
+        if useRealData && googleAuthService.isAuthenticated {
+            // Fetch real data from APIs
+            await fetchRealBulletinData()
+        } else {
+            // Return placeholder data
+            let data = createPlaceholderData()
 
-        // For now, return placeholder data
-        let data = createPlaceholderData()
+            await MainActor.run {
+                bulletinData = data
+                isLoading = false
+            }
+        }
+    }
+
+    // MARK: - Fetch Real Bulletin Data
+    private func fetchRealBulletinData() async {
+        var calendarEvents: [CalendarEvent] = []
+        var emailSummaries: [EmailSummary] = []
+        var newsArticles: [NewsArticle] = []
+        var weather: WeatherInfo?
+
+        // Fetch data from all services concurrently
+        await withTaskGroup(of: Void.self) { group in
+            // Fetch calendar events
+            group.addTask {
+                do {
+                    calendarEvents = try await self.calendarService.fetchTodaysEvents()
+                } catch {
+                    print("Failed to fetch calendar events: \(error)")
+                }
+            }
+
+            // Fetch emails
+            group.addTask {
+                do {
+                    emailSummaries = try await self.gmailService.fetchRecentEmails(maxResults: 5)
+                } catch {
+                    print("Failed to fetch emails: \(error)")
+                }
+            }
+
+            // Fetch news
+            group.addTask {
+                do {
+                    newsArticles = try await self.newsService.fetchTopHeadlines(maxResults: 5)
+                } catch {
+                    print("Failed to fetch news: \(error)")
+                }
+            }
+
+            // Fetch weather
+            group.addTask {
+                do {
+                    weather = try await self.weatherService.fetchWeather(city: self.defaultLocation)
+                } catch {
+                    print("Failed to fetch weather: \(error)")
+                    // Fallback to placeholder weather
+                    weather = WeatherInfo(
+                        temperature: 18.5,
+                        condition: "Partly Cloudy",
+                        high: 22.0,
+                        low: 15.0,
+                        humidity: 65,
+                        location: self.defaultLocation
+                    )
+                }
+            }
+        }
+
+        // Use placeholder weather if fetch failed
+        let finalWeather = weather ?? WeatherInfo(
+            temperature: 18.5,
+            condition: "Partly Cloudy",
+            high: 22.0,
+            low: 15.0,
+            humidity: 65,
+            location: defaultLocation
+        )
+
+        let data = BulletinData(
+            calendarEvents: calendarEvents,
+            emailSummaries: emailSummaries,
+            newsArticles: newsArticles,
+            weather: finalWeather
+        )
 
         await MainActor.run {
-            bulletinData = data
-            isLoading = false
+            self.bulletinData = data
+            self.isLoading = false
+        }
+    }
+
+    // MARK: - Toggle Real Data
+    func toggleRealData() {
+        useRealData.toggle()
+        UserDefaults.standard.set(useRealData, forKey: "useRealData")
+
+        // Refresh data with new setting
+        Task {
+            await fetchBulletinData()
+        }
+    }
+
+    // MARK: - Sign In to Google
+    func signInToGoogle() async throws {
+        try await googleAuthService.signIn()
+
+        // Enable real data after successful sign in
+        await MainActor.run {
+            self.useRealData = true
+            UserDefaults.standard.set(true, forKey: "useRealData")
+        }
+
+        // Fetch data after sign in
+        await fetchBulletinData()
+    }
+
+    // MARK: - Sign Out
+    func signOut() {
+        googleAuthService.signOut()
+        useRealData = false
+        UserDefaults.standard.set(false, forKey: "useRealData")
+
+        // Refresh with placeholder data
+        Task {
+            await fetchBulletinData()
         }
     }
 

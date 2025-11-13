@@ -2,10 +2,13 @@ import SwiftUI
 
 struct NewSettingsView: View {
     @ObservedObject var voiceService: VoiceService
+    @ObservedObject var bulletinService: BulletinService
     @StateObject private var appSettings = AppSettings()
     @Environment(\.dismiss) var dismiss
 
     @State private var selectedTab = 0
+    @State private var showingAuthError = false
+    @State private var authErrorMessage = ""
 
     var body: some View {
         NavigationView {
@@ -28,7 +31,12 @@ struct NewSettingsView: View {
                         VoiceSettingsTab(voiceService: voiceService)
                             .tag(0)
 
-                        SourcesSettingsTab(appSettings: appSettings)
+                        SourcesSettingsTab(
+                            appSettings: appSettings,
+                            bulletinService: bulletinService,
+                            showingAuthError: $showingAuthError,
+                            authErrorMessage: $authErrorMessage
+                        )
                             .tag(1)
 
                         BulletinSettingsTab(appSettings: appSettings)
@@ -46,6 +54,11 @@ struct NewSettingsView: View {
                     }
                     .foregroundColor(Color(red: 0.2, green: 0.2, blue: 0.2))
                 }
+            }
+            .alert("Authentication Error", isPresented: $showingAuthError) {
+                Button("OK", role: .cancel) { }
+            } message: {
+                Text(authErrorMessage)
             }
         }
     }
@@ -167,6 +180,9 @@ struct VoiceSettingsTab: View {
 // MARK: - Sources Settings Tab
 struct SourcesSettingsTab: View {
     @ObservedObject var appSettings: AppSettings
+    @ObservedObject var bulletinService: BulletinService
+    @Binding var showingAuthError: Bool
+    @Binding var authErrorMessage: String
 
     var body: some View {
         ScrollView {
@@ -176,13 +192,105 @@ struct SourcesSettingsTab: View {
                     .foregroundColor(Color(red: 0.15, green: 0.15, blue: 0.15))
                     .padding(.bottom, 8)
 
-                ForEach(appSettings.sourceConnections) { source in
+                // Google Account Section
+                GoogleAccountSection(
+                    bulletinService: bulletinService,
+                    showingAuthError: $showingAuthError,
+                    authErrorMessage: $authErrorMessage
+                )
+
+                ForEach(appSettings.sourceConnections.filter { $0.type != .googleCalendar && $0.type != .gmail }) { source in
                     SourceConnectionRow(source: source, appSettings: appSettings)
                 }
 
                 InfoBox(text: "Connect your accounts to personalize your morning bulletin with calendar events, emails, weather, and news.")
             }
             .padding(24)
+        }
+    }
+}
+
+// MARK: - Google Account Section
+struct GoogleAccountSection: View {
+    @ObservedObject var bulletinService: BulletinService
+    @Binding var showingAuthError: Bool
+    @Binding var authErrorMessage: String
+    @State private var isAuthenticating = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Google Account")
+                .font(.system(size: 18, weight: .semibold, design: .serif))
+                .foregroundColor(Color(red: 0.15, green: 0.15, blue: 0.15))
+
+            HStack(spacing: 16) {
+                // Icon
+                ZStack {
+                    Circle()
+                        .fill(bulletinService.googleAuthService.isAuthenticated ? Color.green.opacity(0.2) : Color.gray.opacity(0.1))
+                        .frame(width: 44, height: 44)
+
+                    Image(systemName: "person.circle")
+                        .font(.system(size: 20))
+                        .foregroundColor(bulletinService.googleAuthService.isAuthenticated ? Color.green : Color.gray)
+                }
+
+                // Info
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Calendar & Gmail")
+                        .font(.system(size: 16, weight: .medium, design: .serif))
+                        .foregroundColor(Color(red: 0.15, green: 0.15, blue: 0.15))
+
+                    if bulletinService.googleAuthService.isAuthenticated {
+                        Text("Connected")
+                            .font(.system(size: 12, weight: .regular, design: .rounded))
+                            .foregroundColor(Color(red: 0.5, green: 0.5, blue: 0.5))
+                    } else {
+                        Text("Not connected")
+                            .font(.system(size: 12, weight: .regular, design: .rounded))
+                            .foregroundColor(Color(red: 0.5, green: 0.5, blue: 0.5))
+                    }
+                }
+
+                Spacer()
+
+                // Connect/Disconnect button
+                if isAuthenticating {
+                    ProgressView()
+                        .padding(.horizontal, 16)
+                } else {
+                    Button(action: {
+                        if bulletinService.googleAuthService.isAuthenticated {
+                            bulletinService.signOut()
+                        } else {
+                            isAuthenticating = true
+                            Task {
+                                do {
+                                    try await bulletinService.signInToGoogle()
+                                } catch {
+                                    authErrorMessage = error.localizedDescription
+                                    showingAuthError = true
+                                }
+                                isAuthenticating = false
+                            }
+                        }
+                    }) {
+                        Text(bulletinService.googleAuthService.isAuthenticated ? "Disconnect" : "Connect")
+                            .font(.system(size: 14, weight: .semibold, design: .rounded))
+                            .foregroundColor(bulletinService.googleAuthService.isAuthenticated ? Color.red : Color.blue)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 8)
+                            .background(
+                                RoundedRectangle(cornerRadius: 8)
+                                    .stroke(bulletinService.googleAuthService.isAuthenticated ? Color.red : Color.blue, lineWidth: 1.5)
+                            )
+                    }
+                }
+            }
+            .padding(16)
+            .background(Color.white)
+            .cornerRadius(12)
+            .shadow(color: Color.black.opacity(0.05), radius: 4, x: 0, y: 2)
         }
     }
 }

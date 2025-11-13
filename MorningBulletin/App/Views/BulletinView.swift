@@ -78,7 +78,7 @@ struct BulletinView: View {
                 }
             }
             .sheet(isPresented: $showSettings) {
-                NewSettingsView(voiceService: voiceService)
+                NewSettingsView(voiceService: voiceService, bulletinService: bulletinService)
             }
             .task {
                 await bulletinService.fetchBulletinData()
