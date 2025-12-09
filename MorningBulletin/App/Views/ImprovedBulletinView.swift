@@ -7,6 +7,7 @@ struct ImprovedBulletinView: View {
     @State private var showSettings = false
     @State private var selectedDate = Date()
     @State private var showSplash = true
+    @State private var showOnboarding = !UserDefaults.standard.bool(forKey: "hasCompletedOnboarding")
     @State private var dragOffset: CGFloat = 0
 
     var body: some View {
@@ -148,6 +149,9 @@ struct ImprovedBulletinView: View {
             }
             .sheet(isPresented: $showSettings) {
                 ImprovedSettingsView(voiceService: voiceService, userSettings: userSettings)
+            }
+            .fullScreenCover(isPresented: $showOnboarding) {
+                OnboardingView()
             }
             .task {
                 await bulletinService.fetchBulletinData(for: selectedDate)
