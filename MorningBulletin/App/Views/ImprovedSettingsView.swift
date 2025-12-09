@@ -11,7 +11,7 @@ struct ImprovedSettingsView: View {
     var body: some View {
         NavigationView {
             ZStack {
-                Color(red: 0.98, green: 0.97, blue: 0.95)
+                userSettings.backgroundColor.color
                     .ignoresSafeArea()
 
                 VStack(spacing: 0) {
@@ -23,7 +23,7 @@ struct ImprovedSettingsView: View {
                         VoiceTab(voiceService: voiceService)
                             .tag(1)
 
-                        BulletinTab(appSettings: appSettings)
+                        BulletinTab(appSettings: appSettings, userSettings: userSettings)
                             .tag(2)
                     }
                     .tabViewStyle(.page(indexDisplayMode: .never))
@@ -363,11 +363,12 @@ struct VoiceTab: View {
 // MARK: - Bulletin Tab (Combined Sources + Customization)
 struct BulletinTab: View {
     @ObservedObject var appSettings: AppSettings
+    @ObservedObject var userSettings: UserSettings
     @Environment(\.editMode) var editMode
 
     var body: some View {
         ZStack {
-            Color(red: 0.98, green: 0.97, blue: 0.95)
+            userSettings.backgroundColor.color
                 .ignoresSafeArea()
 
             VStack(alignment: .leading, spacing: 16) {
@@ -377,7 +378,7 @@ struct BulletinTab: View {
                         .font(.system(size: 20, weight: .semibold, design: .serif))
                         .foregroundColor(Color(red: 0.15, green: 0.15, blue: 0.15))
 
-                    Text("Drag to reorder • Connect sources to enable")
+                    Text("Connect sources to include the blocks in your daily Bulletin. You can always disable or disconnect a source to fully customise your Bulletin.")
                         .font(.system(size: 14, weight: .regular, design: .rounded))
                         .foregroundColor(Color(red: 0.5, green: 0.5, blue: 0.5))
                 }
@@ -397,7 +398,7 @@ struct BulletinTab: View {
                 .listStyle(.plain)
                 .environment(\.editMode, .constant(.active))
 
-                InfoBox(text: "Connect sources to add them to your bulletin. Drag to reorder sections as you prefer.")
+                InfoBox(text: "Enable or disable sources to customize which information appears in your daily bulletin.")
                     .padding(.horizontal, 24)
                     .padding(.bottom, 24)
             }
@@ -416,11 +417,6 @@ struct CombinedBulletinRow: View {
 
     var body: some View {
         HStack(spacing: 16) {
-            // Drag handle
-            Image(systemName: "line.3.horizontal")
-                .font(.system(size: 16))
-                .foregroundColor(Color(red: 0.6, green: 0.6, blue: 0.6))
-
             // Icon
             ZStack {
                 Circle()

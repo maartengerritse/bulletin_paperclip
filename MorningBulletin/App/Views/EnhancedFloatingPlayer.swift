@@ -2,6 +2,7 @@ import SwiftUI
 
 struct EnhancedFloatingPlayer: View {
     @ObservedObject var voiceService: VoiceService
+    @ObservedObject var userSettings: UserSettings
     let bulletinData: BulletinData
     let selectedDate: Date
     @State private var isPlaying = false
@@ -93,7 +94,7 @@ struct EnhancedFloatingPlayer: View {
             .background(
                 ZStack {
                     RoundedRectangle(cornerRadius: 20)
-                        .fill(.ultraThinMaterial.opacity(0.5))
+                        .fill(userSettings.backgroundColor.color.opacity(0.85))
 
                     RoundedRectangle(cornerRadius: 20)
                         .stroke(Color.white.opacity(0.95), lineWidth: 1.5)

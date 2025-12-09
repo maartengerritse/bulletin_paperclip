@@ -33,23 +33,36 @@ class BulletinService: ObservableObject {
     }
 
     // MARK: - Fetch Bulletin Data
-    func fetchBulletinData() async {
+    func fetchBulletinData(for date: Date = Date()) async {
         isLoading = true
         errorMessage = nil
 
-        if useRealData && googleAuthService.isAuthenticated {
-            // Fetch real data from APIs
-            await fetchRealBulletinData()
-        } else {
-            // Return placeholder data
-            let data = createPlaceholderData()
+        // Only show data for today and past days
+        let calendar = Calendar.current
+        if calendar.isDateInToday(date) {
+            if useRealData && googleAuthService.isAuthenticated {
+                // Fetch real data from APIs
+                await fetchRealBulletinData(for: date)
+            } else {
+                // Return placeholder data
+                let data = createPlaceholderData(for: date)
+                bulletinData = data
+                isLoading = false
+            }
+        } else if date < Date() {
+            // Past dates: show placeholder data
+            let data = createPlaceholderData(for: date)
             bulletinData = data
+            isLoading = false
+        } else {
+            // Future dates: no data available
+            bulletinData = nil
             isLoading = false
         }
     }
 
     // MARK: - Fetch Real Bulletin Data
-    private func fetchRealBulletinData() async {
+    private func fetchRealBulletinData(for date: Date) async {
         var calendarEvents: [CalendarEvent] = []
         var emailSummaries: [EmailSummary] = []
         var newsArticles: [NewsArticle] = []
@@ -117,6 +130,7 @@ class BulletinService: ObservableObject {
         )
 
         let data = BulletinData(
+            date: date,
             calendarEvents: calendarEvents,
             emailSummaries: emailSummaries,
             newsArticles: newsArticles,
@@ -163,9 +177,9 @@ class BulletinService: ObservableObject {
     }
 
     // MARK: - Placeholder Data
-    private func createPlaceholderData() -> BulletinData {
+    private func createPlaceholderData(for date: Date) -> BulletinData {
         let calendar = Calendar.current
-        let now = Date()
+        let now = date
 
         // Calendar Events
         let events = [

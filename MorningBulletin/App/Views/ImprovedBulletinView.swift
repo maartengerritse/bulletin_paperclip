@@ -38,12 +38,12 @@ struct ImprovedBulletinView: View {
                                     .resizable()
                                     .scaledToFit()
                                     .frame(height: 32)
-                                    .padding(.top, 24)
-                                    .padding(.bottom, 16)
+                                    .padding(.top, 8)
+                                    .padding(.bottom, 8)
 
                                 // Improved Date Navigator with centered Today button
                                 ImprovedDateNavigator(selectedDate: $selectedDate)
-                                    .padding(.bottom, 20)
+                                    .padding(.bottom, 12)
 
                                 // Daily briefing summary
                                 DailyBriefingSummary(bulletinData: bulletin)
@@ -106,16 +106,30 @@ struct ImprovedBulletinView: View {
                         )
 
                         // Enhanced floating player
-                        EnhancedFloatingPlayer(voiceService: voiceService, bulletinData: bulletin, selectedDate: selectedDate)
+                        EnhancedFloatingPlayer(voiceService: voiceService, userSettings: userSettings, bulletinData: bulletin, selectedDate: selectedDate)
                     }
                 } else {
-                    VStack(spacing: 16) {
-                        Image(systemName: "exclamationmark.triangle")
-                            .font(.system(size: 48))
-                            .foregroundColor(Color.gray)
-                        Text("Unable to load bulletin data")
-                            .font(.system(size: 17, weight: .medium, design: .serif))
-                            .foregroundColor(Color.gray)
+                    VStack(spacing: 0) {
+                        // BULLETIN Logo
+                        Image("BULLETIN")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(height: 32)
+                            .padding(.top, 8)
+                            .padding(.bottom, 8)
+
+                        // Improved Date Navigator with centered Today button
+                        ImprovedDateNavigator(selectedDate: $selectedDate)
+                            .padding(.bottom, 12)
+
+                        Spacer()
+
+                        Text("No Bulletin available for this day")
+                            .font(.system(size: 17, weight: .regular, design: .serif))
+                            .foregroundColor(Color(red: 0.4, green: 0.4, blue: 0.4))
+                            .padding(.horizontal, 24)
+
+                        Spacer()
                     }
                 }
             }
@@ -136,11 +150,11 @@ struct ImprovedBulletinView: View {
                 ImprovedSettingsView(voiceService: voiceService, userSettings: userSettings)
             }
             .task {
-                await bulletinService.fetchBulletinData()
+                await bulletinService.fetchBulletinData(for: selectedDate)
             }
             .onChange(of: selectedDate) { _ in
                 Task {
-                    await bulletinService.fetchBulletinData()
+                    await bulletinService.fetchBulletinData(for: selectedDate)
                 }
             }
         }
