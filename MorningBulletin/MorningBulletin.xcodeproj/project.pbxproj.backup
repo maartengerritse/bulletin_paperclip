@@ -1,0 +1,457 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1000001 /* MorningBulletinApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000 /* MorningBulletinApp.swift */; };
+		A1000003 /* BulletinView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000002 /* BulletinView.swift */; };
+		A1000005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1000004 /* Assets.xcassets */; };
+		A1000009 /* BulletinModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000008 /* BulletinModels.swift */; };
+		A100000B /* BulletinService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000A /* BulletinService.swift */; };
+		A100000D /* VoiceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000C /* VoiceService.swift */; };
+		A100000F /* SectionViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000E /* SectionViews.swift */; };
+		A1000011 /* AudioPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000010 /* AudioPlayerView.swift */; };
+		A1000013 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000012 /* SettingsView.swift */; };
+		A1000016 /* Views in Sources */ = {isa = PBXBuildFile; fileRef = A1000015 /* Views */; };
+		A1000018 /* BulletinSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000017 /* BulletinSettings.swift */; };
+		A100001A /* NewSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000019 /* NewSettingsView.swift */; };
+		A100001C /* DateNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001B /* DateNavigator.swift */; };
+		A100001E /* SplashScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001D /* SplashScreen.swift */; };
+		A1000020 /* ImprovedFloatingPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100001F /* ImprovedFloatingPlayer.swift */; };
+		A1000022 /* ImprovedBulletinView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000021 /* ImprovedBulletinView.swift */; };
+		A1000024 /* UserSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000023 /* UserSettings.swift */; };
+		A1000026 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000025 /* OnboardingView.swift */; };
+		A1000028 /* ImprovedSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000027 /* ImprovedSettingsView.swift */; };
+		A100002A /* EnhancedFloatingPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000029 /* EnhancedFloatingPlayer.swift */; };
+		BC5B0CBA2EC60A0800E4A1C7 /* FloatingAudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0CB92EC60A0800E4A1C7 /* FloatingAudioPlayer.swift */; };
+		BC5B0CC12EC61F8600E4A1C7 /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0CBC2EC61F8600E4A1C7 /* CalendarService.swift */; };
+		BC5B0CC22EC61F8600E4A1C7 /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0CC02EC61F8600E4A1C7 /* WeatherService.swift */; };
+		BC5B0CC32EC61F8600E4A1C7 /* GmailService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0CBD2EC61F8600E4A1C7 /* GmailService.swift */; };
+		BC5B0CC42EC61F8600E4A1C7 /* GoogleAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0CBE2EC61F8600E4A1C7 /* GoogleAuthService.swift */; };
+		BC5B0CC52EC61F8600E4A1C7 /* APIConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0CBB2EC61F8600E4A1C7 /* APIConfiguration.swift */; };
+		BC5B0CC62EC61F8600E4A1C7 /* NewsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B0CBF2EC61F8600E4A1C7 /* NewsService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A0FFFFFF /* MorningBulletin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MorningBulletin.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1000000 /* MorningBulletinApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorningBulletinApp.swift; sourceTree = "<group>"; };
+		A1000002 /* BulletinView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulletinView.swift; sourceTree = "<group>"; };
+		A1000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1000008 /* BulletinModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulletinModels.swift; sourceTree = "<group>"; };
+		A100000A /* BulletinService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulletinService.swift; sourceTree = "<group>"; };
+		A100000C /* VoiceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceService.swift; sourceTree = "<group>"; };
+		A100000E /* SectionViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionViews.swift; sourceTree = "<group>"; };
+		A1000010 /* AudioPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerView.swift; sourceTree = "<group>"; };
+		A1000012 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A1000017 /* BulletinSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulletinSettings.swift; sourceTree = "<group>"; };
+		A1000019 /* NewSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewSettingsView.swift; sourceTree = "<group>"; };
+		A100001B /* DateNavigator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateNavigator.swift; sourceTree = "<group>"; };
+		A100001D /* SplashScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreen.swift; sourceTree = "<group>"; };
+		A100001F /* ImprovedFloatingPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImprovedFloatingPlayer.swift; sourceTree = "<group>"; };
+		A1000021 /* ImprovedBulletinView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImprovedBulletinView.swift; sourceTree = "<group>"; };
+		A1000023 /* UserSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettings.swift; sourceTree = "<group>"; };
+		A1000025 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		A1000027 /* ImprovedSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImprovedSettingsView.swift; sourceTree = "<group>"; };
+		A1000029 /* EnhancedFloatingPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnhancedFloatingPlayer.swift; sourceTree = "<group>"; };
+		BC5B0CB92EC60A0800E4A1C7 /* FloatingAudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingAudioPlayer.swift; sourceTree = "<group>"; };
+		BC5B0CBB2EC61F8600E4A1C7 /* APIConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIConfiguration.swift; sourceTree = "<group>"; };
+		BC5B0CBC2EC61F8600E4A1C7 /* CalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarService.swift; sourceTree = "<group>"; };
+		BC5B0CBD2EC61F8600E4A1C7 /* GmailService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GmailService.swift; sourceTree = "<group>"; };
+		BC5B0CBE2EC61F8600E4A1C7 /* GoogleAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleAuthService.swift; sourceTree = "<group>"; };
+		BC5B0CBF2EC61F8600E4A1C7 /* NewsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsService.swift; sourceTree = "<group>"; };
+		BC5B0CC02EC61F8600E4A1C7 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A0FFFFFE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A0FFFFFB = {
+			isa = PBXGroup;
+			children = (
+				A0FFFFFD /* App */,
+				A0FFFFFC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A0FFFFFC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A0FFFFFF /* MorningBulletin.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A0FFFFFD /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A1000000 /* MorningBulletinApp.swift */,
+				A1000007 /* Models */,
+				A1000014 /* Services */,
+				A1000015 /* Views */,
+				A1000004 /* Assets.xcassets */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A1000007 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A1000008 /* BulletinModels.swift */,
+				A1000017 /* BulletinSettings.swift */,
+				A1000023 /* UserSettings.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A1000014 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				BC5B0CBB2EC61F8600E4A1C7 /* APIConfiguration.swift */,
+				BC5B0CBC2EC61F8600E4A1C7 /* CalendarService.swift */,
+				BC5B0CBD2EC61F8600E4A1C7 /* GmailService.swift */,
+				BC5B0CBE2EC61F8600E4A1C7 /* GoogleAuthService.swift */,
+				BC5B0CBF2EC61F8600E4A1C7 /* NewsService.swift */,
+				BC5B0CC02EC61F8600E4A1C7 /* WeatherService.swift */,
+				A100000A /* BulletinService.swift */,
+				A100000C /* VoiceService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A1000015 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BC5B0CB92EC60A0800E4A1C7 /* FloatingAudioPlayer.swift */,
+				A1000002 /* BulletinView.swift */,
+				A100000E /* SectionViews.swift */,
+				A1000010 /* AudioPlayerView.swift */,
+				A1000012 /* SettingsView.swift */,
+				A1000019 /* NewSettingsView.swift */,
+				A100001B /* DateNavigator.swift */,
+				A100001D /* SplashScreen.swift */,
+				A100001F /* ImprovedFloatingPlayer.swift */,
+				A1000021 /* ImprovedBulletinView.swift */,
+				A1000025 /* OnboardingView.swift */,
+				A1000027 /* ImprovedSettingsView.swift */,
+				A1000029 /* EnhancedFloatingPlayer.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A0FFFFA /* MorningBulletin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A0FFFFB /* Build configuration list for PBXNativeTarget "MorningBulletin" */;
+			buildPhases = (
+				A0FFFFFE /* Frameworks */,
+				A0FFFFFA /* Sources */,
+				A0FFFFF9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MorningBulletin;
+			productName = MorningBulletin;
+			productReference = A0FFFFFF /* MorningBulletin.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A0FFFFAA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					A0FFFFA = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = A0FFFFAB /* Build configuration list for PBXProject "MorningBulletin" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A0FFFFFB;
+			productRefGroup = A0FFFFFC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A0FFFFA /* MorningBulletin */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A0FFFFF9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000005 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A0FFFFFA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000003 /* BulletinView.swift in Sources */,
+				A1000001 /* MorningBulletinApp.swift in Sources */,
+				A1000009 /* BulletinModels.swift in Sources */,
+				A100000B /* BulletinService.swift in Sources */,
+				A100000D /* VoiceService.swift in Sources */,
+				A100000F /* SectionViews.swift in Sources */,
+				A1000011 /* AudioPlayerView.swift in Sources */,
+				BC5B0CBA2EC60A0800E4A1C7 /* FloatingAudioPlayer.swift in Sources */,
+				A1000013 /* SettingsView.swift in Sources */,
+				A1000016 /* Views in Sources */,
+				A1000018 /* BulletinSettings.swift in Sources */,
+				A100001A /* NewSettingsView.swift in Sources */,
+				A100001C /* DateNavigator.swift in Sources */,
+				A100001E /* SplashScreen.swift in Sources */,
+				A1000020 /* ImprovedFloatingPlayer.swift in Sources */,
+				A1000022 /* ImprovedBulletinView.swift in Sources */,
+				BC5B0CC12EC61F8600E4A1C7 /* CalendarService.swift in Sources */,
+				BC5B0CC22EC61F8600E4A1C7 /* WeatherService.swift in Sources */,
+				BC5B0CC32EC61F8600E4A1C7 /* GmailService.swift in Sources */,
+				BC5B0CC42EC61F8600E4A1C7 /* GoogleAuthService.swift in Sources */,
+				BC5B0CC52EC61F8600E4A1C7 /* APIConfiguration.swift in Sources */,
+				BC5B0CC62EC61F8600E4A1C7 /* NewsService.swift in Sources */,
+				A1000024 /* UserSettings.swift in Sources */,
+				A1000026 /* OnboardingView.swift in Sources */,
+				A1000028 /* ImprovedSettingsView.swift in Sources */,
+				A100002A /* EnhancedFloatingPlayer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A0FFFFAC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A0FFFFAD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A0FFFFAE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = URV6M883S6;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.morningbulletin.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A0FFFFAF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = URV6M883S6;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.morningbulletin.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A0FFFFAB /* Build configuration list for PBXProject "MorningBulletin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A0FFFFAC /* Debug */,
+				A0FFFFAD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A0FFFFB /* Build configuration list for PBXNativeTarget "MorningBulletin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A0FFFFAE /* Debug */,
+				A0FFFFAF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A0FFFFAA /* Project object */;
+}

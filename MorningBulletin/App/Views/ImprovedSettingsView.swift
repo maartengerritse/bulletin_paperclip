@@ -2,8 +2,8 @@ import SwiftUI
 
 struct ImprovedSettingsView: View {
     @ObservedObject var voiceService: VoiceService
+    @ObservedObject var userSettings: UserSettings
     @StateObject private var appSettings = AppSettings()
-    @StateObject private var userSettings = UserSettings()
     @Environment(\.dismiss) var dismiss
     @State private var selectedTab = 0
     @State private var showOnboarding = false
@@ -50,6 +50,8 @@ struct ImprovedSettingsView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Done") {
+                        let impact = UIImpactFeedbackGenerator(style: .medium)
+                        impact.impactOccurred()
                         userSettings.save()
                         dismiss()
                     }
@@ -71,7 +73,11 @@ struct TabButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
+        Button(action: {
+            let impact = UIImpactFeedbackGenerator(style: .light)
+            impact.impactOccurred()
+            action()
+        }) {
             VStack(spacing: 6) {
                 Image(systemName: icon)
                     .font(.system(size: 22))
@@ -95,7 +101,11 @@ struct GeneralTab: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 // Onboarding button
-                Button(action: { showOnboarding = true }) {
+                Button(action: {
+                    let impact = UIImpactFeedbackGenerator(style: .light)
+                    impact.impactOccurred()
+                    showOnboarding = true
+                }) {
                     HStack {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("View Onboarding")
@@ -182,6 +192,20 @@ struct GeneralTab: View {
                         .pickerStyle(.segmented)
                     }
 
+                    // Background Color
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Background Color")
+                            .font(.system(size: 14, weight: .medium, design: .rounded))
+                            .foregroundColor(Color(red: 0.4, green: 0.4, blue: 0.4))
+
+                        Picker("", selection: $userSettings.backgroundColor) {
+                            ForEach(UserSettings.BackgroundColor.allCases, id: \.self) { color in
+                                Text(color.rawValue).tag(color)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                    }
+
                     // Daily Bulletin Time
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Daily Bulletin Time")
@@ -239,7 +263,11 @@ struct VoiceTab: View {
 
                     Menu {
                         ForEach(voiceService.availableVoices) { voice in
-                            Button(action: { voiceService.selectVoiceForHost1(voice) }) {
+                            Button(action: {
+                                let impact = UIImpactFeedbackGenerator(style: .light)
+                                impact.impactOccurred()
+                                voiceService.selectVoiceForHost1(voice)
+                            }) {
                                 HStack {
                                     Text("\(voice.name) • \(voice.gender.rawValue) • \(voice.accent.rawValue)")
                                     if voiceService.host1Voice?.id == voice.id {
@@ -284,7 +312,11 @@ struct VoiceTab: View {
 
                     Menu {
                         ForEach(voiceService.availableVoices) { voice in
-                            Button(action: { voiceService.selectVoiceForHost2(voice) }) {
+                            Button(action: {
+                                let impact = UIImpactFeedbackGenerator(style: .light)
+                                impact.impactOccurred()
+                                voiceService.selectVoiceForHost2(voice)
+                            }) {
                                 HStack {
                                     Text("\(voice.name) • \(voice.gender.rawValue) • \(voice.accent.rawValue)")
                                     if voiceService.host2Voice?.id == voice.id {
@@ -331,27 +363,49 @@ struct VoiceTab: View {
 // MARK: - Bulletin Tab (Combined Sources + Customization)
 struct BulletinTab: View {
     @ObservedObject var appSettings: AppSettings
+    @Environment(\.editMode) var editMode
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                Text("Customize Your Bulletin")
-                    .font(.system(size: 20, weight: .semibold, design: .serif))
-                    .foregroundColor(Color(red: 0.15, green: 0.15, blue: 0.15))
+        ZStack {
+            Color(red: 0.98, green: 0.97, blue: 0.95)
+                .ignoresSafeArea()
 
-                Text("Drag to reorder • Connect sources to enable")
-                    .font(.system(size: 14, weight: .regular, design: .rounded))
-                    .foregroundColor(Color(red: 0.5, green: 0.5, blue: 0.5))
+            VStack(alignment: .leading, spacing: 16) {
+                // Header
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Customize Your Bulletin")
+                        .font(.system(size: 20, weight: .semibold, design: .serif))
+                        .foregroundColor(Color(red: 0.15, green: 0.15, blue: 0.15))
 
-                // Draggable bulletin sections
-                ForEach(appSettings.bulletinSections.sorted(by: { $0.order < $1.order })) { section in
-                    CombinedBulletinRow(section: section, appSettings: appSettings)
+                    Text("Drag to reorder • Connect sources to enable")
+                        .font(.system(size: 14, weight: .regular, design: .rounded))
+                        .foregroundColor(Color(red: 0.5, green: 0.5, blue: 0.5))
                 }
+                .padding(.horizontal, 24)
+                .padding(.top, 24)
+
+                // Draggable bulletin sections using List
+                List {
+                    ForEach(appSettings.bulletinSections.sorted(by: { $0.order < $1.order })) { section in
+                        CombinedBulletinRow(section: section, appSettings: appSettings)
+                            .listRowInsets(EdgeInsets(top: 8, leading: 24, bottom: 8, trailing: 24))
+                            .listRowBackground(Color.clear)
+                            .listRowSeparator(.hidden)
+                    }
+                    .onMove(perform: moveSection)
+                }
+                .listStyle(.plain)
+                .environment(\.editMode, .constant(.active))
 
                 InfoBox(text: "Connect sources to add them to your bulletin. Drag to reorder sections as you prefer.")
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 24)
             }
-            .padding(24)
         }
+    }
+
+    private func moveSection(from source: IndexSet, to destination: Int) {
+        appSettings.reorderSections(from: source, to: destination)
     }
 }
 
@@ -370,12 +424,12 @@ struct CombinedBulletinRow: View {
             // Icon
             ZStack {
                 Circle()
-                    .fill(section.isEnabled ? Color.blue.opacity(0.2) : Color.gray.opacity(0.1))
+                    .fill(section.isEnabled ? Color(red: 1.0, green: 0.282, blue: 0.0).opacity(0.2) : Color.gray.opacity(0.1))
                     .frame(width: 44, height: 44)
 
                 Image(systemName: section.type.icon)
                     .font(.system(size: 20))
-                    .foregroundColor(section.isEnabled ? Color.blue : Color.gray)
+                    .foregroundColor(section.isEnabled ? Color(red: 1.0, green: 0.282, blue: 0.0) : Color.gray)
             }
 
             // Info
@@ -394,25 +448,32 @@ struct CombinedBulletinRow: View {
             // Connect/Toggle
             if needsConnection(for: section.type) {
                 Button(action: {
+                    let impact = UIImpactFeedbackGenerator(style: .medium)
+                    impact.impactOccurred()
                     // Connect source
                     connectSource(for: section.type)
                 }) {
                     Text("Connect")
                         .font(.system(size: 13, weight: .semibold, design: .rounded))
-                        .foregroundColor(.blue)
+                        .foregroundColor(Color(red: 1.0, green: 0.282, blue: 0.0))
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
                         .background(
                             RoundedRectangle(cornerRadius: 8)
-                                .stroke(Color.blue, lineWidth: 1.5)
+                                .stroke(Color(red: 1.0, green: 0.282, blue: 0.0), lineWidth: 1.5)
                         )
                 }
             } else {
                 Toggle("", isOn: Binding(
                     get: { section.isEnabled },
-                    set: { _ in appSettings.toggleSection(section.id) }
+                    set: { _ in
+                        let impact = UIImpactFeedbackGenerator(style: .light)
+                        impact.impactOccurred()
+                        appSettings.toggleSection(section.id)
+                    }
                 ))
                 .labelsHidden()
+                .tint(Color(red: 1.0, green: 0.282, blue: 0.0))
             }
         }
         .padding(16)
@@ -449,5 +510,26 @@ struct CombinedBulletinRow: View {
         default:
             break
         }
+    }
+}
+
+// MARK: - Info Box
+struct InfoBox: View {
+    let text: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "info.circle")
+                .font(.system(size: 16))
+                .foregroundColor(Color(red: 1.0, green: 0.282, blue: 0.0))
+
+            Text(text)
+                .font(.system(size: 13, weight: .regular, design: .serif))
+                .foregroundColor(Color(red: 0.4, green: 0.4, blue: 0.4))
+                .lineSpacing(4)
+        }
+        .padding(16)
+        .background(Color(red: 1.0, green: 0.282, blue: 0.0).opacity(0.05))
+        .cornerRadius(10)
     }
 }

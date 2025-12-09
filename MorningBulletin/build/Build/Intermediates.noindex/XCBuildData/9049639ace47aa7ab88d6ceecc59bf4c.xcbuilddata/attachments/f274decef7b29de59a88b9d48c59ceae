@@ -1,0 +1,199 @@
+{
+  "" : {
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/MorningBulletin-primary.dia",
+    "emit-module-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/MorningBulletin-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/MorningBulletin-primary-emit-module.dia",
+    "pch" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/MorningBulletin-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/MorningBulletin-primary.swiftdeps"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Models/BulletinModels.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinModels.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinModels.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinModels.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinModels.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinModels.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinModels.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinModels.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinModels~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Models/BulletinSettings.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinSettings.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinSettings.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinSettings.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinSettings.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinSettings.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinSettings.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinSettings.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinSettings~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Models/UserSettings.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/UserSettings.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/UserSettings.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/UserSettings.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/UserSettings.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/UserSettings.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/UserSettings.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/UserSettings.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/UserSettings~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/MorningBulletinApp.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/MorningBulletinApp.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/MorningBulletinApp.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/MorningBulletinApp.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/MorningBulletinApp.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/MorningBulletinApp.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/MorningBulletinApp.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/MorningBulletinApp.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/MorningBulletinApp~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Services/APIConfiguration.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/APIConfiguration.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/APIConfiguration.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/APIConfiguration.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/APIConfiguration.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/APIConfiguration.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/APIConfiguration.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/APIConfiguration.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/APIConfiguration~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Services/BulletinService.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinService.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinService.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinService.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinService.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinService.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinService.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinService.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/BulletinService~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Services/CalendarService.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/CalendarService.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/CalendarService.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/CalendarService.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/CalendarService.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/CalendarService.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/CalendarService.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/CalendarService.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/CalendarService~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Services/GmailService.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GmailService.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GmailService.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GmailService.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GmailService.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GmailService.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GmailService.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GmailService.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GmailService~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Services/GoogleAuthService.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GoogleAuthService.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GoogleAuthService.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GoogleAuthService.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GoogleAuthService.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GoogleAuthService.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GoogleAuthService.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GoogleAuthService.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GoogleAuthService~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Services/NewsService.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/NewsService.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/NewsService.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/NewsService.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/NewsService.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/NewsService.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/NewsService.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/NewsService.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/NewsService~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Services/VoiceService.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/VoiceService.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/VoiceService.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/VoiceService.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/VoiceService.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/VoiceService.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/VoiceService.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/VoiceService.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/VoiceService~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Services/WeatherService.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/WeatherService.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/WeatherService.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/WeatherService.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/WeatherService.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/WeatherService.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/WeatherService.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/WeatherService.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/WeatherService~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Views/EnhancedFloatingPlayer.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/EnhancedFloatingPlayer.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/EnhancedFloatingPlayer.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/EnhancedFloatingPlayer.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/EnhancedFloatingPlayer.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/EnhancedFloatingPlayer.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/EnhancedFloatingPlayer.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/EnhancedFloatingPlayer.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/EnhancedFloatingPlayer~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Views/ImprovedBulletinView.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedBulletinView.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedBulletinView.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedBulletinView.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedBulletinView.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedBulletinView.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedBulletinView.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedBulletinView.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedBulletinView~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Views/ImprovedSettingsView.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedSettingsView.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedSettingsView.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedSettingsView.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedSettingsView.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedSettingsView.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedSettingsView.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedSettingsView.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/ImprovedSettingsView~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Views/OnboardingView.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/OnboardingView.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/OnboardingView.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/OnboardingView.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/OnboardingView.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/OnboardingView.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/OnboardingView.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/OnboardingView.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/OnboardingView~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Views/SectionViews.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SectionViews.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SectionViews.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SectionViews.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SectionViews.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SectionViews.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SectionViews.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SectionViews.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SectionViews~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Views/SplashScreen.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SplashScreen.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SplashScreen.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SplashScreen.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SplashScreen.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SplashScreen.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SplashScreen.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SplashScreen.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/SplashScreen~partial.swiftmodule"
+  },
+  "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+    "index-unit-output-path" : "/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+    "swiftmodule" : "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/build/Build/Intermediates.noindex/MorningBulletin.build/Debug-iphonesimulator/MorningBulletin.build/Objects-normal/arm64/GeneratedAssetSymbols~partial.swiftmodule"
+  }
+}

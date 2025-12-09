@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 // MARK: - User Settings
 class UserSettings: ObservableObject {
@@ -8,10 +9,25 @@ class UserSettings: ObservableObject {
     @Published var notificationsEnabled: Bool
     @Published var dailyBulletinTime: Date
     @Published var hasCompletedOnboarding: Bool
+    @Published var backgroundColor: BackgroundColor
 
     enum TemperatureUnit: String, Codable, CaseIterable {
         case celsius = "Celsius (°C)"
         case fahrenheit = "Fahrenheit (°F)"
+    }
+
+    enum BackgroundColor: String, Codable, CaseIterable {
+        case newspaper = "Newspaper"
+        case lightGrey = "Light Grey"
+
+        var color: Color {
+            switch self {
+            case .newspaper:
+                return Color(red: 0.984, green: 0.969, blue: 0.953) // FBF7F3
+            case .lightGrey:
+                return Color(red: 0.957, green: 0.957, blue: 0.961) // F4F4F5
+            }
+        }
     }
 
     init() {
@@ -21,6 +37,7 @@ class UserSettings: ObservableObject {
         self.preferredUnits = TemperatureUnit(rawValue: UserDefaults.standard.string(forKey: "preferredUnits") ?? "") ?? .celsius
         self.notificationsEnabled = UserDefaults.standard.bool(forKey: "notificationsEnabled")
         self.hasCompletedOnboarding = UserDefaults.standard.bool(forKey: "hasCompletedOnboarding")
+        self.backgroundColor = BackgroundColor(rawValue: UserDefaults.standard.string(forKey: "backgroundColor") ?? "") ?? .newspaper
 
         // Default bulletin time: 7:00 AM
         if let savedTime = UserDefaults.standard.object(forKey: "dailyBulletinTime") as? Date {
@@ -40,5 +57,6 @@ class UserSettings: ObservableObject {
         UserDefaults.standard.set(notificationsEnabled, forKey: "notificationsEnabled")
         UserDefaults.standard.set(dailyBulletinTime, forKey: "dailyBulletinTime")
         UserDefaults.standard.set(hasCompletedOnboarding, forKey: "hasCompletedOnboarding")
+        UserDefaults.standard.set(backgroundColor.rawValue, forKey: "backgroundColor")
     }
 }

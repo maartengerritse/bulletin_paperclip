@@ -5,310 +5,207 @@ struct EnhancedFloatingPlayer: View {
     let bulletinData: BulletinData
     let selectedDate: Date
     @State private var isPlaying = false
-    @State private var currentProgress: Double = 0.0
-    @State private var totalDuration: Double = 165.0
+    @State private var currentTime: Double = 34 // Placeholder
+    @State private var totalTime: Double = 168 // Placeholder (2:48 total)
 
     var body: some View {
         VStack {
             Spacer()
 
-            VStack(spacing: 0) {
-                // Top bar with date tag
-                HStack {
-                    // Date tag
-                    HStack(spacing: 6) {
-                        Image(systemName: "calendar")
-                            .font(.system(size: 11))
-                        Text(dateLabel)
-                            .font(.system(size: 12, weight: .semibold, design: .rounded))
+            // Main player card with new design
+            VStack(spacing: 12) {
+                // Top row: Title and Play button
+                HStack(spacing: 16) {
+                    // Left section: Title and hosts
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Today's Bulletin")
+                            .font(.system(size: 17, weight: .semibold, design: .serif))
+                            .foregroundColor(Color(red: 0.1, green: 0.1, blue: 0.1))
+
+                        HStack(spacing: 8) {
+                            // Host 1 with green dot
+                            HStack(spacing: 4) {
+                                Circle()
+                                    .fill(Color.green)
+                                    .frame(width: 6, height: 6)
+                                Text(voiceService.host1Voice?.name ?? "Emma")
+                                    .font(.system(size: 13, weight: .regular, design: .rounded))
+                                    .foregroundColor(Color(red: 0.4, green: 0.4, blue: 0.4))
+                            }
+
+                            Circle()
+                                .fill(Color(red: 0.4, green: 0.4, blue: 0.4))
+                                .frame(width: 3, height: 3)
+
+                            // Host 2 with green dot
+                            HStack(spacing: 4) {
+                                Circle()
+                                    .fill(Color.green)
+                                    .frame(width: 6, height: 6)
+                                Text(voiceService.host2Voice?.name ?? "James")
+                                    .font(.system(size: 13, weight: .regular, design: .rounded))
+                                    .foregroundColor(Color(red: 0.4, green: 0.4, blue: 0.4))
+                            }
+                        }
                     }
-                    .foregroundColor(Color(red: 0.5, green: 0.5, blue: 0.5))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(Color(red: 0.95, green: 0.95, blue: 0.95))
-                    .cornerRadius(12)
 
                     Spacer()
 
-                    // Duration
-                    Text(formatTime(totalDuration))
-                        .font(.system(size: 13, weight: .medium, design: .rounded))
-                        .foregroundColor(Color(red: 0.5, green: 0.5, blue: 0.5))
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
-                .padding(.bottom, 12)
-
-                Divider()
-                    .background(Color(red: 0.9, green: 0.9, blue: 0.9))
-
-                // Main player section
-                HStack(spacing: 16) {
-                    // Play/Pause button
+                    // Play/Pause button (circular, orange FF4800)
                     Button(action: handlePlayButton) {
                         ZStack {
                             Circle()
-                                .fill(Color(red: 0.2, green: 0.2, blue: 0.2))
+                                .fill(Color(red: 1.0, green: 0.282, blue: 0.0))
                                 .frame(width: 56, height: 56)
 
                             Image(systemName: isPlaying ? "pause.fill" : "play.fill")
-                                .font(.system(size: 24))
+                                .font(.system(size: 22, weight: .semibold))
                                 .foregroundColor(.white)
+                                .offset(x: isPlaying ? 0 : 2)
                         }
                     }
+                    .disabled(voiceService.isGeneratingAudio)
+                }
 
-                    // Info and hosts
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Morning Bulletin")
-                            .font(.system(size: 16, weight: .semibold, design: .serif))
-                            .foregroundColor(Color(red: 0.15, green: 0.15, blue: 0.15))
+                // Waveform visualization (scrubbable)
+                WaveformView(
+                    isPlaying: isPlaying,
+                    progress: $currentTime,
+                    totalTime: totalTime
+                )
+                .frame(height: 50)
 
-                        // Speech bubbles with hosts
-                        HStack(spacing: 8) {
-                            // Host 1 speech bubble
-                            HostSpeechBubble(
-                                name: voiceService.host1Voice?.name ?? "Host 1",
-                                isActive: isPlaying,
-                                color: Color(red: 0.3, green: 0.5, blue: 0.8)
-                            )
-
-                            // Host 2 speech bubble
-                            HostSpeechBubble(
-                                name: voiceService.host2Voice?.name ?? "Host 2",
-                                isActive: false,
-                                color: Color(red: 0.4, green: 0.7, blue: 0.5)
-                            )
-                        }
-                    }
+                // Time indicators with monospaced font
+                HStack {
+                    Text(formatTime(currentTime))
+                        .font(.system(size: 11, weight: .medium, design: .monospaced))
+                        .foregroundColor(Color(red: 0.3, green: 0.3, blue: 0.3))
 
                     Spacer()
 
-                    // Audio visualization
-                    if isPlaying {
-                        AudioVisualization()
-                            .frame(width: 50, height: 36)
-                    } else {
-                        Image(systemName: "waveform")
-                            .font(.system(size: 28))
-                            .foregroundColor(Color(red: 0.8, green: 0.8, blue: 0.8))
-                    }
+                    Text("-\(formatTime(totalTime - currentTime))")
+                        .font(.system(size: 11, weight: .medium, design: .monospaced))
+                        .foregroundColor(Color(red: 0.3, green: 0.3, blue: 0.3))
                 }
-                .padding(.horizontal, 20)
-                .padding(.vertical, 16)
-
-                // Progress section
-                VStack(spacing: 8) {
-                    // Draggable progress bar
-                    GeometryReader { geometry in
-                        ZStack(alignment: .leading) {
-                            // Background track
-                            RoundedRectangle(cornerRadius: 3)
-                                .fill(Color(red: 0.92, green: 0.92, blue: 0.92))
-                                .frame(height: 6)
-
-                            // Progress track
-                            RoundedRectangle(cornerRadius: 3)
-                                .fill(
-                                    LinearGradient(
-                                        gradient: Gradient(colors: [
-                                            Color(red: 0.3, green: 0.5, blue: 0.8),
-                                            Color(red: 0.2, green: 0.4, blue: 0.7)
-                                        ]),
-                                        startPoint: .leading,
-                                        endPoint: .trailing
-                                    )
-                                )
-                                .frame(width: geometry.size.width * CGFloat(currentProgress), height: 6)
-
-                            // Draggable thumb
-                            Circle()
-                                .fill(Color.white)
-                                .frame(width: 18, height: 18)
-                                .shadow(color: Color.black.opacity(0.2), radius: 3, x: 0, y: 1)
-                                .overlay(
-                                    Circle()
-                                        .stroke(Color(red: 0.3, green: 0.5, blue: 0.8), lineWidth: 2)
-                                )
-                                .offset(x: geometry.size.width * CGFloat(currentProgress) - 9)
-                                .gesture(
-                                    DragGesture(minimumDistance: 0)
-                                        .onChanged { value in
-                                            let newProgress = max(0, min(1, value.location.x / geometry.size.width))
-                                            currentProgress = newProgress
-                                        }
-                                )
-                        }
-                    }
-                    .frame(height: 18)
-
-                    // Time labels
-                    HStack {
-                        Text(formatTime(currentProgress * totalDuration))
-                            .font(.system(size: 11, weight: .medium, design: .rounded))
-                            .foregroundColor(Color(red: 0.5, green: 0.5, blue: 0.5))
-
-                        Spacer()
-
-                        if isPlaying {
-                            HStack(spacing: 4) {
-                                Circle()
-                                    .fill(Color.red)
-                                    .frame(width: 6, height: 6)
-                                Text("LIVE")
-                                    .font(.system(size: 10, weight: .bold, design: .rounded))
-                                    .foregroundColor(Color.red)
-                            }
-                        }
-
-                        Spacer()
-
-                        Text("-\(formatTime(totalDuration - (currentProgress * totalDuration)))")
-                            .font(.system(size: 11, weight: .medium, design: .rounded))
-                            .foregroundColor(Color(red: 0.5, green: 0.5, blue: 0.5))
-                    }
-                }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 16)
             }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 20)
             .background(
-                RoundedRectangle(cornerRadius: 24)
-                    .fill(Color.white)
-                    .shadow(color: Color.black.opacity(0.12), radius: 24, x: 0, y: -8)
+                ZStack {
+                    RoundedRectangle(cornerRadius: 20)
+                        .fill(.ultraThinMaterial.opacity(0.5))
+
+                    RoundedRectangle(cornerRadius: 20)
+                        .stroke(Color.white.opacity(0.95), lineWidth: 1.5)
+                }
             )
             .padding(.horizontal, 16)
-            .padding(.bottom, 16)
+            .padding(.bottom, 32)
         }
         .onReceive(Timer.publish(every: 0.1, on: .main, in: .common).autoconnect()) { _ in
-            if isPlaying && currentProgress < 1.0 {
-                currentProgress += 0.1 / totalDuration
-                if currentProgress >= 1.0 {
-                    currentProgress = 1.0
+            if isPlaying && currentTime < totalTime {
+                currentTime += 0.1
+                if currentTime >= totalTime {
+                    currentTime = totalTime
                     isPlaying = false
                 }
             }
         }
     }
 
-    private var dateLabel: String {
-        let calendar = Calendar.current
-        if calendar.isDateInToday(selectedDate) {
-            return "Today"
-        } else if calendar.isDateInYesterday(selectedDate) {
-            return "Yesterday"
-        } else if calendar.isDateInTomorrow(selectedDate) {
-            return "Tomorrow"
-        } else {
-            let formatter = DateFormatter()
-            formatter.dateFormat = "MMM d"
-            return formatter.string(from: selectedDate)
-        }
+    private func formatTime(_ seconds: Double) -> String {
+        let minutes = Int(seconds) / 60
+        let secs = Int(seconds) % 60
+        return String(format: "%d:%02d", minutes, secs)
     }
 
     private func handlePlayButton() {
+        if voiceService.isGeneratingAudio {
+            return
+        }
+
+        // Haptic feedback
+        let impact = UIImpactFeedbackGenerator(style: .medium)
+        impact.impactOccurred()
+
         if isPlaying {
             isPlaying = false
         } else {
             isPlaying = true
-            if currentProgress >= 1.0 {
-                currentProgress = 0.0
+            if currentTime >= totalTime {
+                currentTime = 0
             }
             Task {
                 await voiceService.generateBulletinAudio(from: bulletinData)
             }
         }
     }
+}
 
-    private func formatTime(_ seconds: Double) -> String {
-        let mins = Int(seconds) / 60
-        let secs = Int(seconds) % 60
-        return String(format: "%d:%02d", mins, secs)
+// MARK: - Waveform View
+struct WaveformView: View {
+    let isPlaying: Bool
+    @Binding var progress: Double
+    let totalTime: Double
+
+    // Static waveform heights - never changes
+    private static let staticWaveformBars: [Double] = {
+        var bars: [Double] = []
+        let seed: UInt64 = 12345 // Fixed seed for consistent pattern
+        var generator = SeededRandomNumberGenerator(seed: seed)
+        for _ in 0..<60 {
+            bars.append(Double.random(in: 0.2...1.0, using: &generator))
+        }
+        return bars
+    }()
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack(alignment: .leading) {
+                // Waveform bars
+                HStack(spacing: 2) {
+                    ForEach(0..<Self.staticWaveformBars.count, id: \.self) { index in
+                        let barProgress = Double(index) / Double(Self.staticWaveformBars.count)
+                        let isBeforeProgress = barProgress <= (progress / totalTime)
+
+                        RoundedRectangle(cornerRadius: 1.5)
+                            .fill(isBeforeProgress ?
+                                  Color(red: 1.0, green: 0.282, blue: 0.0) :
+                                  Color(red: 1.0, green: 0.282, blue: 0.0).opacity(0.2))
+                            .frame(
+                                width: max(2, (geometry.size.width - CGFloat(Self.staticWaveformBars.count) * 2) / CGFloat(Self.staticWaveformBars.count)),
+                                height: geometry.size.height * Self.staticWaveformBars[index]
+                            )
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+            }
+            .contentShape(Rectangle())
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { value in
+                        let newProgress = max(0, min(totalTime, (value.location.x / geometry.size.width) * totalTime))
+                        progress = newProgress
+                    }
+                    .onEnded { _ in
+                        let impact = UIImpactFeedbackGenerator(style: .light)
+                        impact.impactOccurred()
+                    }
+            )
+        }
     }
 }
 
-// MARK: - Host Speech Bubble
-struct HostSpeechBubble: View {
-    let name: String
-    let isActive: Bool
-    let color: Color
-
-    var body: some View {
-        HStack(spacing: 6) {
-            // Animated indicator
-            ZStack {
-                Circle()
-                    .fill(isActive ? color : Color.gray.opacity(0.3))
-                    .frame(width: 8, height: 8)
-
-                if isActive {
-                    Circle()
-                        .stroke(color, lineWidth: 1.5)
-                        .frame(width: 14, height: 14)
-                        .opacity(0.6)
-                        .scaleEffect(isActive ? 1.3 : 1.0)
-                        .animation(
-                            Animation.easeInOut(duration: 1.0)
-                                .repeatForever(autoreverses: true),
-                            value: isActive
-                        )
-                }
-            }
-
-            Text(name)
-                .font(.system(size: 12, weight: isActive ? .semibold : .medium, design: .rounded))
-                .foregroundColor(isActive ? color : Color(red: 0.5, green: 0.5, blue: 0.5))
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-        .background(
-            RoundedRectangle(cornerRadius: 14)
-                .fill(isActive ? color.opacity(0.12) : Color(red: 0.96, green: 0.96, blue: 0.96))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 14)
-                .stroke(isActive ? color.opacity(0.3) : Color.clear, lineWidth: 1)
-        )
+// MARK: - Seeded Random Number Generator
+struct SeededRandomNumberGenerator: RandomNumberGenerator {
+    private var state: UInt64
+    
+    init(seed: UInt64) {
+        state = seed
     }
-}
-
-// MARK: - Audio Visualization
-struct AudioVisualization: View {
-    @State private var amplitudes: [CGFloat] = [0.3, 0.5, 0.7, 0.4, 0.6]
-
-    var body: some View {
-        HStack(alignment: .center, spacing: 3) {
-            ForEach(0..<5, id: \.self) { index in
-                RoundedRectangle(cornerRadius: 2)
-                    .fill(
-                        LinearGradient(
-                            gradient: Gradient(colors: [
-                                Color(red: 0.3, green: 0.5, blue: 0.8),
-                                Color(red: 0.2, green: 0.4, blue: 0.7)
-                            ]),
-                            startPoint: .bottom,
-                            endPoint: .top
-                        )
-                    )
-                    .frame(width: 4, height: max(6, 36 * amplitudes[index]))
-                    .animation(
-                        Animation.easeInOut(duration: 0.4)
-                            .repeatForever(autoreverses: true)
-                            .delay(Double(index) * 0.1),
-                        value: amplitudes[index]
-                    )
-            }
-        }
-        .onAppear {
-            animateWaves()
-        }
-    }
-
-    private func animateWaves() {
-        Timer.scheduledTimer(withTimeInterval: 0.4, repeats: true) { _ in
-            withAnimation {
-                for i in 0..<amplitudes.count {
-                    amplitudes[i] = CGFloat.random(in: 0.3...0.95)
-                }
-            }
-        }
+    
+    mutating func next() -> UInt64 {
+        state = state &* 6364136223846793005 &+ 1442695040888963407
+        return state
     }
 }

@@ -1,0 +1,16 @@
+{
+  "source": "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Views/ImprovedBulletinView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Unable to load bulletin data",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 116
+        }
+      }
+    ]
+  },
+  "version": 1
+}
