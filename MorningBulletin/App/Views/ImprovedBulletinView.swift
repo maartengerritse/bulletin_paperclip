@@ -7,7 +7,7 @@ struct ImprovedBulletinView: View {
     @State private var showSettings = false
     @State private var selectedDate = Date()
     @State private var showSplash = true
-    @State private var showOnboarding = !UserDefaults.standard.bool(forKey: "hasCompletedOnboarding")
+    @State private var showOnboarding = false
     @State private var dragOffset: CGFloat = 0
 
     var body: some View {
@@ -16,6 +16,15 @@ struct ImprovedBulletinView: View {
                 SplashScreen(isShowing: $showSplash)
             } else {
                 mainContent
+            }
+        }
+        .onAppear {
+            // Check if onboarding should be shown after view appears
+            if !UserDefaults.standard.bool(forKey: "hasCompletedOnboarding") {
+                // Delay slightly to avoid conflicts with splash screen
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    showOnboarding = true
+                }
             }
         }
     }
@@ -39,12 +48,12 @@ struct ImprovedBulletinView: View {
                                     .resizable()
                                     .scaledToFit()
                                     .frame(height: 32)
-                                    .padding(.top, 8)
-                                    .padding(.bottom, 8)
+                                    .padding(.bottom, 4)
+                                    .offset(y: -8)
 
                                 // Improved Date Navigator with centered Today button
                                 ImprovedDateNavigator(selectedDate: $selectedDate)
-                                    .padding(.bottom, 12)
+                                    .padding(.bottom, 8)
 
                                 // Daily briefing summary
                                 DailyBriefingSummary(bulletinData: bulletin)
@@ -57,9 +66,11 @@ struct ImprovedBulletinView: View {
                                     .padding(.vertical, 16)
 
                                 // Content sections
-                                WeatherSectionView(weather: bulletin.weather)
-                                    .padding(.horizontal, 24)
-                                    .padding(.bottom, 32)
+                                if let weather = bulletin.weather {
+                                    WeatherSectionView(weather: weather)
+                                        .padding(.horizontal, 24)
+                                        .padding(.bottom, 32)
+                                }
 
                                 if !bulletin.calendarEvents.isEmpty {
                                     CalendarSectionView(events: bulletin.calendarEvents)
@@ -148,7 +159,7 @@ struct ImprovedBulletinView: View {
                 }
             }
             .sheet(isPresented: $showSettings) {
-                ImprovedSettingsView(voiceService: voiceService, userSettings: userSettings)
+                ImprovedSettingsView(voiceService: voiceService, userSettings: userSettings, bulletinService: bulletinService, showOnboarding: $showOnboarding)
             }
             .fullScreenCover(isPresented: $showOnboarding) {
                 OnboardingView()
@@ -314,9 +325,11 @@ struct DailyBriefingSummary: View {
             }
         }
 
-        // Weather
-        let temp = bulletinData.weather.temperature
-        parts.append("and it's **\(Int(temp))°** outside")
+        // Weather (only if available)
+        if let weather = bulletinData.weather {
+            let temp = weather.temperature
+            parts.append("and it's **\(Int(temp))°** outside")
+        }
 
         // Join all parts into a flowing sentence
         var briefingText = parts.joined(separator: ", ")

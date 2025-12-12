@@ -93,15 +93,21 @@ struct EnhancedFloatingPlayer: View {
             .padding(.vertical, 20)
             .background(
                 ZStack {
+                    // Base blur effect that blurs content behind
                     RoundedRectangle(cornerRadius: 20)
-                        .fill(userSettings.backgroundColor.color.opacity(0.85))
+                        .fill(.regularMaterial)
 
+                    // Tint with user's preferred background color
+                    RoundedRectangle(cornerRadius: 20)
+                        .fill(userSettings.backgroundColor.color.opacity(0.2))
+
+                    // Border stroke
                     RoundedRectangle(cornerRadius: 20)
                         .stroke(Color.white.opacity(0.95), lineWidth: 1.5)
                 }
             )
             .padding(.horizontal, 16)
-            .padding(.bottom, 32)
+            .padding(.bottom, 16)
         }
         .onReceive(Timer.publish(every: 0.1, on: .main, in: .common).autoconnect()) { _ in
             if isPlaying && currentTime < totalTime {

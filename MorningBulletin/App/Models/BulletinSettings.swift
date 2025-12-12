@@ -25,32 +25,37 @@ struct BulletinSection: Identifiable, Codable, Equatable {
     var order: Int
 
     enum SectionType: String, Codable, CaseIterable {
-        case greeting = "Greeting"
-        case weather = "Weather"
+        case intro = "Intro"
         case calendar = "Calendar"
         case email = "Email"
+        case weather = "Weather"
         case news = "News"
-        case summary = "Yesterday's Recap"
+        case actionPoints = "Action Points"
+        case outro = "Outro"
+        // Legacy types for backward compatibility
+        case greeting = "Greeting"
 
         var icon: String {
             switch self {
-            case .greeting: return "hand.wave"
-            case .weather: return "cloud.sun"
+            case .intro, .greeting: return "hand.wave"
             case .calendar: return "calendar"
             case .email: return "envelope"
+            case .weather: return "cloud.sun"
             case .news: return "newspaper"
-            case .summary: return "clock.arrow.circlepath"
+            case .actionPoints: return "checkmark.circle"
+            case .outro: return "sun.horizon"
             }
         }
 
         var description: String {
             switch self {
-            case .greeting: return "Personalized morning greeting"
-            case .weather: return "Current weather and forecast"
+            case .intro, .greeting: return "Personalized morning introduction"
             case .calendar: return "Today's events and schedule"
             case .email: return "Recent email summaries"
-            case .news: return "Latest headlines"
-            case .summary: return "Recap of yesterday's activities"
+            case .weather: return "Current weather and forecast"
+            case .news: return "Latest headlines and stories"
+            case .actionPoints: return "Key tasks and action items for today"
+            case .outro: return "Daily recap and closing message"
             }
         }
     }
@@ -70,14 +75,15 @@ class AppSettings: ObservableObject {
             SourceConnection(id: "newsapi", name: "News API", type: .news, isConnected: false)
         ]
 
-        // Initialize default bulletin sections
+        // Initialize default bulletin sections in the required order
         bulletinSections = [
-            BulletinSection(id: "greeting", type: .greeting, isEnabled: true, order: 0),
-            BulletinSection(id: "weather", type: .weather, isEnabled: true, order: 1),
-            BulletinSection(id: "calendar", type: .calendar, isEnabled: true, order: 2),
-            BulletinSection(id: "email", type: .email, isEnabled: true, order: 3),
+            BulletinSection(id: "intro", type: .intro, isEnabled: true, order: 0),
+            BulletinSection(id: "calendar", type: .calendar, isEnabled: true, order: 1),
+            BulletinSection(id: "email", type: .email, isEnabled: true, order: 2),
+            BulletinSection(id: "weather", type: .weather, isEnabled: true, order: 3),
             BulletinSection(id: "news", type: .news, isEnabled: true, order: 4),
-            BulletinSection(id: "summary", type: .summary, isEnabled: false, order: 5)
+            BulletinSection(id: "action_points", type: .actionPoints, isEnabled: true, order: 5),
+            BulletinSection(id: "outro", type: .outro, isEnabled: true, order: 6)
         ]
     }
 

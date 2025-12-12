@@ -7,6 +7,9 @@ class BulletinService: ObservableObject {
     @Published var errorMessage: String?
 
     // Services
+    let backendAPIService: BackendAPIService
+
+    // Legacy services (to be removed)
     let googleAuthService: GoogleAuthService
     let calendarService: CalendarService
     let gmailService: GmailService
@@ -15,9 +18,19 @@ class BulletinService: ObservableObject {
 
     // Settings
     @Published var useRealData = false
+    @Published var useBackend = true  // New: use backend by default
     @Published var defaultLocation = "London"
 
+    // User ID for backend
+    private var userId: String? {
+        get { UserDefaults.standard.string(forKey: "backendUserId") }
+        set { UserDefaults.standard.set(newValue, forKey: "backendUserId") }
+    }
+
     init() {
+        self.backendAPIService = BackendAPIService()
+
+        // Legacy services
         self.googleAuthService = GoogleAuthService()
         self.calendarService = CalendarService(authService: googleAuthService)
         self.gmailService = GmailService(authService: googleAuthService)
@@ -40,8 +53,11 @@ class BulletinService: ObservableObject {
         // Only show data for today and past days
         let calendar = Calendar.current
         if calendar.isDateInToday(date) {
-            if useRealData && googleAuthService.isAuthenticated {
-                // Fetch real data from APIs
+            if useBackend {
+                // Fetch from backend
+                await fetchBackendBulletinData(for: date)
+            } else if useRealData && googleAuthService.isAuthenticated {
+                // Legacy: Fetch real data from APIs
                 await fetchRealBulletinData(for: date)
             } else {
                 // Return placeholder data
@@ -60,6 +76,220 @@ class BulletinService: ObservableObject {
             isLoading = false
         }
     }
+
+    // MARK: - Fetch Backend Bulletin Data
+    private func fetchBackendBulletinData(for date: Date) async {
+        // Ensure we have a user ID
+        guard let userId = userId, !userId.isEmpty else {
+            // No user ID set, show placeholder data
+            print("No user ID set, using placeholder data")
+            bulletinData = createPlaceholderData(for: date)
+            isLoading = false
+            return
+        }
+
+        do {
+            // Try to fetch existing bulletin
+            if let bulletin = try await backendAPIService.fetchTodayBulletin(userId: userId) {
+                // Parse the bulletin blocks to extract real data
+                print("Fetched bulletin successfully from backend, parsing blocks...")
+                bulletinData = parseBulletinBlocks(bulletin.blocks ?? [], for: date)
+                print("✓ Parsed bulletin data with \(bulletinData?.calendarEvents.count ?? 0) events, \(bulletinData?.emailSummaries.count ?? 0) emails")
+            } else {
+                // No bulletin exists, use placeholder
+                print("No bulletin exists for today")
+                bulletinData = createPlaceholderData(for: date)
+            }
+        } catch {
+            print("Failed to fetch bulletin from backend: \(error)")
+            errorMessage = "Failed to fetch bulletin: \(error.localizedDescription)"
+            // Fallback to placeholder data
+            bulletinData = createPlaceholderData(for: date)
+        }
+
+        isLoading = false
+    }
+
+    // MARK: - Parse Bulletin Blocks
+    private func parseBulletinBlocks(_ blocks: [[String: Any]], for date: Date) -> BulletinData {
+        print("🔍 Parsing \(blocks.count) blocks from bulletin")
+
+        // Debug: print all block keys and types
+        for (index, block) in blocks.enumerated() {
+            print("  Block \(index): \(block.keys.joined(separator: ", "))")
+            if let type = block["type"] as? String {
+                print("    Type: \(type)")
+                if let data = block["data"] as? [String: Any] {
+                    print("    Data keys: \(data.keys.joined(separator: ", "))")
+                    if type == "calendar", let events = data["events"] as? [[String: Any]] {
+                        print("    📅 Found \(events.count) events in data")
+                    }
+                    if type == "email", let emails = data["emails"] as? [[String: Any]] {
+                        print("    📧 Found \(emails.count) emails in data")
+                    }
+                } else {
+                    print("    ⚠️ No data field or not a dictionary")
+                }
+            }
+        }
+
+        var calendarEvents: [CalendarEvent] = []
+        var emailSummaries: [EmailSummary] = []
+        var newsArticles: [NewsArticle] = []
+        var weather: WeatherInfo?
+
+        let dateFormatter = ISO8601DateFormatter()
+        dateFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+
+        for block in blocks {
+            guard let type = block["type"] as? String,
+                  let data = block["data"] as? [String: Any] else {
+                print("  ⚠️ Skipping block without type or data")
+                continue
+            }
+
+            switch type {
+            case "calendar":
+                if let events = data["events"] as? [[String: Any]] {
+                    print("📅 Parsing \(events.count) calendar events from bulletin block")
+                    for eventDict in events {
+                        if let title = eventDict["title"] as? String,
+                           let startTimeStr = eventDict["start_time"] as? String,
+                           let endTimeStr = eventDict["end_time"] as? String {
+
+                            let startTime = dateFormatter.date(from: startTimeStr) ?? Date()
+                            let endTime = dateFormatter.date(from: endTimeStr) ?? Date()
+                            let location = eventDict["location"] as? String
+
+                            calendarEvents.append(CalendarEvent(
+                                title: title,
+                                startTime: startTime,
+                                endTime: endTime,
+                                location: location
+                            ))
+                            print("  ✓ Parsed event: \(title) at \(startTime)")
+                        }
+                    }
+                }
+
+            case "email":
+                if let emails = data["emails"] as? [[String: Any]] {
+                    print("📧 Parsing \(emails.count) emails from bulletin block")
+                    for emailDict in emails {
+                        if let from = emailDict["from"] as? String,
+                           let subject = emailDict["subject"] as? String,
+                           let snippet = emailDict["snippet"] as? String,
+                           let receivedDateStr = emailDict["date"] as? String {
+
+                            let receivedDate = dateFormatter.date(from: receivedDateStr) ?? Date()
+                            let isImportant = emailDict["is_important"] as? Bool ?? false
+
+                            emailSummaries.append(EmailSummary(
+                                from: from,
+                                subject: subject,
+                                snippet: snippet,
+                                receivedDate: receivedDate,
+                                isImportant: isImportant
+                            ))
+                            print("  ✓ Parsed email from: \(from)")
+                        }
+                    }
+                }
+
+            case "news":
+                if let articles = data["articles"] as? [[String: Any]] {
+                    for articleDict in articles {
+                        if let title = articleDict["title"] as? String,
+                           let summary = articleDict["description"] as? String,
+                           let source = articleDict["source"] as? String,
+                           let publishedDateStr = articleDict["published_at"] as? String,
+                           let category = articleDict["category"] as? String {
+
+                            let publishedDate = dateFormatter.date(from: publishedDateStr) ?? Date()
+
+                            newsArticles.append(NewsArticle(
+                                title: title,
+                                summary: summary,
+                                source: source,
+                                publishedDate: publishedDate,
+                                category: category
+                            ))
+                        }
+                    }
+                }
+
+            case "weather":
+                // Weather data is nested under data["weather"]
+                if let weatherData = data["weather"] as? [String: Any],
+                   let temp = weatherData["temperature"] as? Double,
+                   let condition = weatherData["condition"] as? String,
+                   let high = weatherData["high"] as? Double,
+                   let low = weatherData["low"] as? Double,
+                   let humidity = weatherData["humidity"] as? Int,
+                   let location = weatherData["location"] as? String {
+
+                    print("🌤️ Parsing weather from bulletin block")
+                    print("  Temperature: \(temp)°C")
+                    print("  Condition: \(condition)")
+                    print("  High: \(high)°C, Low: \(low)°C")
+                    print("  Location: \(location)")
+
+                    weather = WeatherInfo(
+                        temperature: temp,
+                        condition: condition,
+                        high: high,
+                        low: low,
+                        humidity: humidity,
+                        location: location
+                    )
+                }
+
+            default:
+                break
+            }
+        }
+
+        // Only use weather if it was found in the bulletin data (no placeholder)
+        return BulletinData(
+            date: date,
+            calendarEvents: calendarEvents,
+            emailSummaries: emailSummaries,
+            newsArticles: newsArticles,
+            weather: weather
+        )
+    }
+
+    // MARK: - Create Test User
+    private func createTestUser() async throws -> String {
+        // Create a test user with default settings
+        let email = "test@example.com"
+        let name = "Test User"
+        let timezone = TimeZone.current.identifier
+        let bulletinTime = "07:30"
+        let tone = "neutral"
+        let hosts: [[String: String]] = [
+            ["id": "1", "name": "Emma", "role": "host1"],
+            ["id": "2", "name": "James", "role": "host2"]
+        ]
+        let blocks: [[String: Any]] = [
+            ["id": "greeting", "type": "greeting", "position": 0, "enabled": true],
+            ["id": "weather", "type": "weather", "position": 1, "enabled": true],
+            ["id": "calendar", "type": "calendar", "position": 2, "enabled": true],
+            ["id": "email", "type": "email", "position": 3, "enabled": true],
+            ["id": "news", "type": "news", "position": 4, "enabled": true]
+        ]
+
+        return try await backendAPIService.createUser(
+            email: email,
+            name: name,
+            timezone: timezone,
+            bulletinTime: bulletinTime,
+            tone: tone,
+            hosts: hosts,
+            blocks: blocks
+        )
+    }
+
 
     // MARK: - Fetch Real Bulletin Data
     private func fetchRealBulletinData(for date: Date) async {
@@ -106,35 +336,18 @@ class BulletinService: ObservableObject {
                     weather = try await self.weatherService.fetchWeather(city: location)
                 } catch {
                     print("Failed to fetch weather: \(error)")
-                    // Fallback to placeholder weather
-                    weather = WeatherInfo(
-                        temperature: 18.5,
-                        condition: "Partly Cloudy",
-                        high: 22.0,
-                        low: 15.0,
-                        humidity: 65,
-                        location: location
-                    )
+                    // Don't set placeholder - leave weather as nil
                 }
             }
         }
 
-        // Use placeholder weather if fetch failed
-        let finalWeather = weather ?? WeatherInfo(
-            temperature: 18.5,
-            condition: "Partly Cloudy",
-            high: 22.0,
-            low: 15.0,
-            humidity: 65,
-            location: location
-        )
-
+        // Use weather only if successfully fetched (no placeholder)
         let data = BulletinData(
             date: date,
             calendarEvents: calendarEvents,
             emailSummaries: emailSummaries,
             newsArticles: newsArticles,
-            weather: finalWeather
+            weather: weather
         )
 
         self.bulletinData = data
@@ -253,22 +466,13 @@ class BulletinService: ObservableObject {
             )
         ]
 
-        // Weather
-        let weather = WeatherInfo(
-            temperature: 18.5,
-            condition: "Partly Cloudy",
-            high: 22.0,
-            low: 15.0,
-            humidity: 65,
-            location: "London"
-        )
-
+        // Don't include weather in placeholder data (no location available)
         return BulletinData(
             date: now,
             calendarEvents: events,
             emailSummaries: emails,
             newsArticles: news,
-            weather: weather
+            weather: nil
         )
     }
 }

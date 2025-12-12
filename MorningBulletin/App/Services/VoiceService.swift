@@ -77,11 +77,13 @@ class VoiceService: ObservableObject {
 
         // Opening
         script += "[Host 1] Good morning! Welcome to your daily bulletin for \(dateString).\n"
-        script += "[Host 2] Let's start with your weather forecast.\n\n"
 
-        // Weather
-        script += "[Host 1] Today in \(data.weather.location), we're looking at \(data.weather.condition.lowercased()) skies with a current temperature of \(Int(data.weather.temperature)) degrees. "
-        script += "The high today will reach \(Int(data.weather.high)) degrees, with a low of \(Int(data.weather.low)).\n\n"
+        // Weather (only if available)
+        if let weather = data.weather {
+            script += "[Host 2] Let's start with your weather forecast.\n\n"
+            script += "[Host 1] Today in \(weather.location), we're looking at \(weather.condition.lowercased()) skies with a current temperature of \(Int(weather.temperature)) degrees. "
+            script += "The high today will reach \(Int(weather.high)) degrees, with a low of \(Int(weather.low)).\n\n"
+        }
 
         // Calendar Events
         if !data.calendarEvents.isEmpty {

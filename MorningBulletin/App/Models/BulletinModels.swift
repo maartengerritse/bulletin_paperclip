@@ -80,9 +80,9 @@ struct BulletinData: Codable {
     let calendarEvents: [CalendarEvent]
     let emailSummaries: [EmailSummary]
     let newsArticles: [NewsArticle]
-    let weather: WeatherInfo
+    let weather: WeatherInfo?
 
-    init(date: Date = Date(), calendarEvents: [CalendarEvent], emailSummaries: [EmailSummary], newsArticles: [NewsArticle], weather: WeatherInfo) {
+    init(date: Date = Date(), calendarEvents: [CalendarEvent], emailSummaries: [EmailSummary], newsArticles: [NewsArticle], weather: WeatherInfo?) {
         self.date = date
         self.calendarEvents = calendarEvents
         self.emailSummaries = emailSummaries

@@ -1,26 +1,52 @@
 import Foundation
 import AuthenticationServices
+import UIKit
 
 // MARK: - Google Auth Service
+
 @MainActor
 class GoogleAuthService: NSObject, ObservableObject {
+    // MARK: - Published State
     @Published var isAuthenticated = false
     @Published var accessToken: String?
     @Published var userEmail: String?
 
     private var authSession: ASWebAuthenticationSession?
 
+    // MARK: - Initialiser
+    override init() {
+        super.init()
+        loadSavedToken()
+    }
+
     // MARK: - Token Access (thread-safe)
     nonisolated func getAccessToken() async -> String? {
         await MainActor.run {
-            return self.accessToken
+            self.accessToken
         }
     }
 
     nonisolated func checkAuthentication() async -> Bool {
         await MainActor.run {
-            return self.isAuthenticated
+            self.isAuthenticated
         }
+    }
+
+    /// Ensures there is a valid access token, attempting a refresh if possible.
+    /// Call this from other services (e.g. GmailService) before making Google API calls.
+    func validAccessToken() async throws -> String {
+        // Try to refresh using refresh token (if present)
+        do {
+            try await refreshTokenIfNeeded()
+        } catch {
+            // If refresh fails, we just fall back to any existing token
+        }
+
+        guard let token = await getAccessToken() else {
+            throw GoogleAuthError.noRefreshToken
+        }
+
+        return token
     }
 
     // MARK: - Sign In
@@ -32,14 +58,19 @@ class GoogleAuthService: NSObject, ObservableObject {
 
         let scopesEncoded = scopes.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
 
-        let authURL = "https://accounts.google.com/o/oauth2/v2/auth?" +
-            "client_id=\(APIConfiguration.googleClientID)" +
+        let base = "https://accounts.google.com/o/oauth2/v2/auth"
+        let prompt = "consent"  // ensure refresh token on first connect
+        let includeGranted = "true"
+
+        let authURLString = "\(base)?client_id=\(APIConfiguration.googleClientID)" +
             "&redirect_uri=\(APIConfiguration.googleRedirectURI)" +
             "&response_type=code" +
             "&scope=\(scopesEncoded)" +
-            "&access_type=offline"
+            "&access_type=offline" +
+            "&prompt=\(prompt)" +
+            "&include_granted_scopes=\(includeGranted)"
 
-        guard let url = URL(string: authURL) else {
+        guard let url = URL(string: authURLString) else {
             throw GoogleAuthError.invalidURL
         }
 
@@ -60,7 +91,7 @@ class GoogleAuthService: NSObject, ObservableObject {
                     return
                 }
 
-                // Extract authorization code
+                // Extract authorisation code
                 guard let components = URLComponents(url: callbackURL, resolvingAgainstBaseURL: false),
                       let code = components.queryItems?.first(where: { $0.name == "code" })?.value else {
                     continuation.resume(throwing: GoogleAuthError.noAuthCode)
@@ -91,12 +122,14 @@ class GoogleAuthService: NSObject, ObservableObject {
         request.httpMethod = "POST"
         request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
 
-        let body = "code=\(code)" +
-            "&client_id=\(APIConfiguration.googleClientID)" +
-            "&redirect_uri=\(APIConfiguration.googleRedirectURI)" +
-            "&grant_type=authorization_code"
+        let params: [String: String] = [
+            "code": code,
+            "client_id": APIConfiguration.googleClientID,
+            "redirect_uri": APIConfiguration.googleRedirectURI,
+            "grant_type": "authorization_code"
+        ]
 
-        request.httpBody = body.data(using: .utf8)
+        request.httpBody = formURLEncodedBody(from: params)
 
         let (data, response) = try await URLSession.shared.data(for: request)
 
@@ -111,7 +144,7 @@ class GoogleAuthService: NSObject, ObservableObject {
             self.accessToken = tokenResponse.accessToken
             self.isAuthenticated = true
 
-            // Save token securely
+            // Save token securely (Keychain is better in a real app)
             UserDefaults.standard.set(tokenResponse.accessToken, forKey: "googleAccessToken")
             if let refreshToken = tokenResponse.refreshToken {
                 UserDefaults.standard.set(refreshToken, forKey: "googleRefreshToken")
@@ -149,11 +182,13 @@ class GoogleAuthService: NSObject, ObservableObject {
         request.httpMethod = "POST"
         request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
 
-        let body = "refresh_token=\(refreshToken)" +
-            "&client_id=\(APIConfiguration.googleClientID)" +
-            "&grant_type=refresh_token"
+        let params: [String: String] = [
+            "refresh_token": refreshToken,
+            "client_id": APIConfiguration.googleClientID,
+            "grant_type": "refresh_token"
+        ]
 
-        request.httpBody = body.data(using: .utf8)
+        request.httpBody = formURLEncodedBody(from: params)
 
         let (data, response) = try await URLSession.shared.data(for: request)
 
@@ -169,12 +204,27 @@ class GoogleAuthService: NSObject, ObservableObject {
             UserDefaults.standard.set(tokenResponse.accessToken, forKey: "googleAccessToken")
         }
     }
+
+    // MARK: - Helpers
+
+    /// Builds `application/x-www-form-urlencoded` body from a dictionary.
+    private func formURLEncodedBody(from params: [String: String]) -> Data? {
+        let encoded = params.map { key, value -> String in
+            let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~")
+            let encodedKey = key.addingPercentEncoding(withAllowedCharacters: allowed) ?? key
+            let encodedValue = value.addingPercentEncoding(withAllowedCharacters: allowed) ?? value
+            return "\(encodedKey)=\(encodedValue)"
+        }
+        .joined(separator: "&")
+
+        return encoded.data(using: .utf8)
+    }
 }
 
 // MARK: - ASWebAuthenticationPresentationContextProviding
+
 extension GoogleAuthService: ASWebAuthenticationPresentationContextProviding {
     nonisolated func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
-        // Return the first window scene's first window
         let scenes = UIApplication.shared.connectedScenes
         let windowScene = scenes.first as? UIWindowScene
         return windowScene?.windows.first ?? ASPresentationAnchor()
@@ -182,6 +232,7 @@ extension GoogleAuthService: ASWebAuthenticationPresentationContextProviding {
 }
 
 // MARK: - Token Response
+
 private struct TokenResponse: Codable {
     let accessToken: String
     let refreshToken: String?
@@ -197,6 +248,7 @@ private struct TokenResponse: Codable {
 }
 
 // MARK: - Google Auth Error
+
 enum GoogleAuthError: LocalizedError {
     case invalidURL
     case noCallback
@@ -212,7 +264,7 @@ enum GoogleAuthError: LocalizedError {
         case .noCallback:
             return "No callback URL received"
         case .noAuthCode:
-            return "No authorization code in callback"
+            return "No authorisation code in callback"
         case .tokenExchangeFailed:
             return "Failed to exchange code for token"
         case .tokenRefreshFailed:

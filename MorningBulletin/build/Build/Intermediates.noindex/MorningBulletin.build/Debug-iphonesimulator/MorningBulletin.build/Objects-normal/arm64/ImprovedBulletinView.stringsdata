@@ -1,0 +1,16 @@
+{
+  "source": "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Views/ImprovedBulletinView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "No Bulletin available for this day",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 128
+        }
+      }
+    ]
+  },
+  "version": 1
+}

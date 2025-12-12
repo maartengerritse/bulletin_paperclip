@@ -1,0 +1,304 @@
+{
+  "source": "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Views/ImprovedSettingsView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Settings",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 55
+        }
+      },
+      {
+        "comment": "",
+        "key": "Done",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 59
+        }
+      },
+      {
+        "comment": "",
+        "key": "Backend",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 118
+        }
+      },
+      {
+        "comment": "",
+        "key": "User ID",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 124
+        }
+      },
+      {
+        "comment": "",
+        "key": "Enter your backend user ID",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 128
+        }
+      },
+      {
+        "comment": "",
+        "key": "Generating...",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 157
+        }
+      },
+      {
+        "comment": "",
+        "key": "Generate Bulletin",
+        "location": {
+          "startingColumn": 67,
+          "startingLine": 157
+        }
+      },
+      {
+        "comment": "",
+        "key": "Today's Generated Bulletin Script",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 187
+        }
+      },
+      {
+        "comment": "",
+        "key": "View Onboarding",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 218
+        }
+      },
+      {
+        "comment": "",
+        "key": "Learn how to use Morning Bulletin",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 222
+        }
+      },
+      {
+        "comment": "",
+        "key": "Account",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 241
+        }
+      },
+      {
+        "comment": "",
+        "key": "Name",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 247
+        }
+      },
+      {
+        "comment": "",
+        "key": "Your name",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 251
+        }
+      },
+      {
+        "comment": "",
+        "key": "Email",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 264
+        }
+      },
+      {
+        "comment": "",
+        "key": "email@example.com",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 268
+        }
+      },
+      {
+        "comment": "",
+        "key": "Preferences",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 284
+        }
+      },
+      {
+        "comment": "",
+        "key": "Temperature Unit",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 290
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 294
+        }
+      },
+      {
+        "comment": "",
+        "key": "Background Color",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 304
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 308
+        }
+      },
+      {
+        "comment": "",
+        "key": "Daily Bulletin Time",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 318
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 322
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 341
+        }
+      },
+      {
+        "comment": "",
+        "key": "Daily Notifications",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 330
+        }
+      },
+      {
+        "comment": "",
+        "key": "Receive your bulletin at the scheduled time",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 334
+        }
+      },
+      {
+        "comment": "",
+        "key": "Choose Your Hosts",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 473
+        }
+      },
+      {
+        "comment": "",
+        "key": "Host 1",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 479
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ • %@ • %@",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 491
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ • %@ • %@",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 507
+        }
+      },
+      {
+        "comment": "",
+        "key": "Host 2",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 528
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ • %@ • %@",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 540
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ • %@ • %@",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 556
+        }
+      },
+      {
+        "comment": "",
+        "key": "Customize Your Bulletin",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 602
+        }
+      },
+      {
+        "comment": "",
+        "key": "Connect sources to include the blocks in your daily Bulletin. You can always disable or disconnect a source to fully customise your Bulletin.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 606
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 884
+        }
+      },
+      {
+        "comment": "",
+        "key": "Connect",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 853
+        }
+      },
+      {
+        "comment": "",
+        "key": "Reconnect",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 871
+        }
+      }
+    ]
+  },
+  "version": 1
+}

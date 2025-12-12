@@ -1,0 +1,200 @@
+{
+  "source": "/Users/maartengerritse/Desktop/bulletin_claude/MorningBulletin/App/Views/OnboardingView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Back",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 86
+        }
+      },
+      {
+        "comment": "",
+        "key": "Continue",
+        "location": {
+          "startingColumn": 53,
+          "startingLine": 103
+        }
+      },
+      {
+        "comment": "",
+        "key": "Next",
+        "location": {
+          "startingColumn": 66,
+          "startingLine": 103
+        }
+      },
+      {
+        "comment": "",
+        "key": "Welcome to your bulletin",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 158
+        }
+      },
+      {
+        "comment": "",
+        "key": "Start each day informed and prepared with a personalized audio briefing delivered by two hosts.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 164
+        }
+      },
+      {
+        "comment": "",
+        "key": "Everything you need in one place",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 183
+        }
+      },
+      {
+        "comment": "",
+        "key": "Choose host 1",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 265
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tap a voice to hear a preview",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 271
+        }
+      },
+      {
+        "comment": "",
+        "key": "Choose host 2",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 312
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tap a voice to hear a preview, or choose to have only one host",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 318
+        }
+      },
+      {
+        "comment": "",
+        "key": "Only one host",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 343
+        }
+      },
+      {
+        "comment": "",
+        "key": "Continue with just one host",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 347
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ • %@ • %@",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 423
+        }
+      },
+      {
+        "comment": "",
+        "key": "Customize your bulletin",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 450
+        }
+      },
+      {
+        "comment": "",
+        "key": "Enable sources to include in your daily briefing",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 455
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 505
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 559
+        }
+      },
+      {
+        "comment": "",
+        "key": "Get your daily bulletin",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 544
+        }
+      },
+      {
+        "comment": "",
+        "key": "Choose what time you'd like to receive your morning briefing each day.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 549
+        }
+      },
+      {
+        "comment": "",
+        "key": "Notifications Enabled",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 570
+        }
+      },
+      {
+        "comment": "",
+        "key": "Allow Notifications",
+        "location": {
+          "startingColumn": 74,
+          "startingLine": 570
+        }
+      },
+      {
+        "comment": "",
+        "key": "You're All Set!",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 619
+        }
+      },
+      {
+        "comment": "",
+        "key": "We're excited to be part of your morning routine. Let's create your first bulletin and start the day together!",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 624
+        }
+      },
+      {
+        "comment": "",
+        "key": "Generate Today's Bulletin",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 638
+        }
+      }
+    ]
+  },
+  "version": 1
+}

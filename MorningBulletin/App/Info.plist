@@ -47,6 +47,13 @@
     </array>
     <key>NSLocationWhenInUseUsageDescription</key>
     <string>We need your location to provide accurate weather information for your morning bulletin.</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+        <key>NSAllowsArbitraryLoads</key>
+        <true/>
+    </dict>
     <key>CFBundleURLTypes</key>
     <array>
         <dict>
@@ -55,6 +62,16 @@
             <key>CFBundleURLSchemes</key>
             <array>
                 <string>com.googleusercontent.apps.934457464450-krmoglsd6a024a96no41rpm17mgek7k0</string>
+            </array>
+        </dict>
+        <dict>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>CFBundleURLName</key>
+            <string>com.morningbulletin.oauth</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>morningbulletin</string>
             </array>
         </dict>
     </array>
