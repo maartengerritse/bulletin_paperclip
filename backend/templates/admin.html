@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulletin Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0e1a;
+      color: #e5e7eb;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: #020617;
+      border-right: 1px solid #1f2937;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .logo-container {
+      padding: 1.5rem 1.25rem;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .logo-container img {
+      width: 100%;
+      height: auto;
+      max-width: 180px;
+    }
+
+    .nav {
+      flex: 1;
+      padding: 1rem 0;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      color: #9ca3af;
+      cursor: pointer;
+      transition: all 0.2s;
+      border-left: 3px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-item:hover {
+      background: #0a0e1a;
+      color: #e5e7eb;
+    }
+
+    .nav-item.active {
+      background: #0a0e1a;
+      color: #22c55e;
+      border-left-color: #22c55e;
+    }
+
+    .nav-icon {
+      font-size: 1.25rem;
+      width: 1.5rem;
+      text-align: center;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .header {
+      background: #020617;
+      border-bottom: 1px solid #1f2937;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .content-area {
+      flex: 1;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #020617;
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #1f2937;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #0a0e1a;
+      font-weight: 600;
+      color: #9ca3af;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr {
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    tbody tr:hover {
+      background: #0a0e1a;
+    }
+
+    /* Buttons */
+    button {
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      border: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #22c55e;
+      color: #022c22;
+    }
+
+    .btn-primary:hover {
+      background: #16a34a;
+    }
+
+    .btn-secondary {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #2563eb;
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-success {
+      background: #22c55e;
+      color: #022c22;
+    }
+
+    .badge-warning {
+      background: #f59e0b;
+      color: #451a03;
+    }
+
+    .badge-error {
+      background: #ef4444;
+      color: white;
+    }
+
+    .badge-info {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .badge-gray {
+      background: #6b7280;
+      color: white;
+    }
+
+    /* User ID */
+    .user-id-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.8rem;
+    }
+
+    .user-id-text {
+      color: #9ca3af;
+    }
+
+    .copy-btn {
+      padding: 0.25rem 0.5rem;
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 0.375rem;
+      color: #9ca3af;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .copy-btn:hover {
+      background: #374151;
+      color: #22c55e;
+      border-color: #22c55e;
+    }
+
+    .copy-btn.copied {
+      background: #22c55e;
+      color: #022c22;
+      border-color: #22c55e;
+    }
+
+    /* Cards */
+    .card {
+      background: #020617;
+      border: 1px solid #1f2937;
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* Form Elements */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-field label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #9ca3af;
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      background: #0a0e1a;
+      border: 1px solid #1f2937;
+      border-radius: 0.5rem;
+      padding: 0.625rem 0.75rem;
+      color: #e5e7eb;
+      font-family: inherit;
+      font-size: 0.875rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus {
+      outline: none;
+      border-color: #22c55e;
+    }
+
+    .form-field textarea {
+      resize: vertical;
+      min-height: 100px;
+      font-family: 'Monaco', 'Courier New', monospace;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 26, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 2rem;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #020617;
+      border: 1px solid #1f2937;
+      border-radius: 1rem;
+      width: 100%;
+      max-width: 800px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid #1f2937;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #9ca3af;
+      font-size: 1.75rem;
+      cursor: pointer;
+      padding: 0;
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: #1f2937;
+    }
+
+    .modal-body {
+      flex: 1;
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 1.5rem;
+      border-top: 1px solid #1f2937;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    /* Block Status Items */
+    .block-item {
+      padding: 0.75rem;
+      margin-bottom: 0.5rem;
+      background: #0a0e1a;
+      border-radius: 0.5rem;
+      border: 1px solid #1f2937;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .block-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .block-emoji {
+      font-size: 1.5rem;
+    }
+
+    .block-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .block-type {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    /* Settings Section */
+    .settings-section {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #0a0e1a;
+      border-radius: 0.5rem;
+      border: 1px solid #1f2937;
+    }
+
+    .settings-section h3 {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      color: #22c55e;
+      font-weight: 600;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #6b7280;
+    }
+
+    .empty-state-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .empty-state-text {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .empty-state-subtext {
+      font-size: 0.875rem;
+      opacity: 0.7;
+    }
+
+    /* Script Preview */
+    .script-preview {
+      background: #0a0e1a;
+      border: 1px solid #1f2937;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      max-height: 300px;
+      overflow-y: auto;
+      line-height: 1.6;
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      display: inline-block;
+      width: 1rem;
+      height: 1rem;
+      border: 2px solid #1f2937;
+      border-top-color: #22c55e;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0a0e1a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 200px;
+      }
+
+      .header {
+        padding: 1rem 1.5rem;
+      }
+
+      .content-area {
+        padding: 1.5rem;
+      }
+
+      th, td {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo-container">
+      <img src="/static/BULLETIN.svg" alt="Bulletin Logo" />
+    </div>
+    <nav class="nav">
+      <div class="nav-item active" data-view="users">
+        <span class="nav-icon">👥</span>
+        <span>User List</span>
+      </div>
+      <div class="nav-item" data-view="bulletins">
+        <span class="nav-icon">📋</span>
+        <span>Bulletin Overview</span>
+      </div>
+      <div class="nav-item" data-view="settings">
+        <span class="nav-icon">⚙️</span>
+        <span>Main Settings</span>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Header -->
+    <div class="header">
+      <h1 id="page-title">User List</h1>
+      <div class="header-actions">
+        <button class="btn-secondary btn-sm" id="refresh-btn">
+          🔄 Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content-area">
+      <!-- User List View -->
+      <div class="view active" id="users-view">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">All Users</div>
+            <button class="btn-primary btn-sm" id="new-user-btn">+ New User</button>
+          </div>
+          <table id="users-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>User ID</th>
+                <th>Email</th>
+                <th>Timezone</th>
+                <th>Last Bulletin</th>
+                <th># Bulletins</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="8" style="text-align: center; padding: 2rem;">
+                  <div class="spinner"></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bulletin Overview View -->
+      <div class="view" id="bulletins-view">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">All Bulletins</div>
+            <div>
+              <select id="bulletin-user-filter" class="form-field" style="display: inline-block; width: auto; padding: 0.5rem;">
+                <option value="">All Users</option>
+              </select>
+            </div>
+          </div>
+          <table id="bulletins-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>User</th>
+                <th>Created At</th>
+                <th>Blocks</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="5" style="text-align: center; padding: 2rem;">
+                  <div class="spinner"></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Main Settings View -->
+      <div class="view" id="settings-view">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Global Bulletin Settings</div>
+            <button class="btn-primary btn-sm" id="save-settings-btn">💾 Save Settings</button>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Default Timezone</label>
+              <input type="text" id="default-timezone" value="Europe/Amsterdam" />
+            </div>
+            <div class="form-field">
+              <label>Default Bulletin Time</label>
+              <input type="text" id="default-time" value="07:30" />
+            </div>
+            <div class="form-field">
+              <label>Default Tone</label>
+              <input type="text" id="default-tone" value="calm-energising" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Block Prompts</div>
+          </div>
+          <div id="block-prompts-container">
+            <div class="form-field">
+              <label>📝 Intro Block Prompt</label>
+              <textarea id="prompt-intro">Create a warm, engaging introduction to the morning bulletin. Set a positive tone for the day.</textarea>
+            </div>
+            <div class="form-field">
+              <label>📅 Calendar Block Prompt</label>
+              <textarea id="prompt-calendar">Summarize today's calendar events in a clear and organized manner. Highlight important meetings and time blocks.</textarea>
+            </div>
+            <div class="form-field">
+              <label>📧 Email Block Prompt</label>
+              <textarea id="prompt-email">Summarize recent important emails in a concise and informative way. Focus on urgent or actionable messages.</textarea>
+            </div>
+            <div class="form-field">
+              <label>🌤️ Weather Block Prompt</label>
+              <textarea id="prompt-weather">Present the weather forecast in a conversational way. Include temperature, conditions, and any weather advisories.</textarea>
+            </div>
+            <div class="form-field">
+              <label>📰 News Block Prompt</label>
+              <textarea id="prompt-news">Deliver the top news stories in an informative yet engaging manner. Focus on relevance and importance.</textarea>
+            </div>
+            <div class="form-field">
+              <label>✅ Action Points Block Prompt</label>
+              <textarea id="prompt-action_points">Summarize key action items and tasks for today. Keep it motivating and actionable.</textarea>
+            </div>
+            <div class="form-field">
+              <label>🌅 Outro Block Prompt</label>
+              <textarea id="prompt-outro">Create a brief, uplifting recap and closing message. Encourage the user and wish them a great day.</textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Modal -->
+  <div class="modal" id="user-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">User Settings</h2>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="user-id" />
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Name</label>
+            <input type="text" id="user-name" />
+          </div>
+          <div class="form-field">
+            <label>Email</label>
+            <input type="email" id="user-email" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Timezone</label>
+            <input type="text" id="user-timezone" placeholder="Europe/Amsterdam" />
+          </div>
+          <div class="form-field">
+            <label>Bulletin Time (HH:MM)</label>
+            <input type="text" id="user-bulletin-time" placeholder="07:30" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Tone</label>
+          <input type="text" id="user-tone" placeholder="calm-energising" />
+        </div>
+
+        <div class="form-field">
+          <label>Hosts (JSON)</label>
+          <textarea id="user-hosts" rows="4"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label>Blocks (JSON)</label>
+          <textarea id="user-blocks" rows="8"></textarea>
+        </div>
+
+        <div id="bulletin-settings-section" class="settings-section" style="display: none;">
+          <h3>Bulletin Settings Overview</h3>
+          <div id="oauth-status" style="margin-bottom: 1rem;">
+            <div style="margin-bottom: 0.5rem;">
+              <span style="opacity: 0.7;">📧 Gmail:</span>
+              <span id="oauth-gmail-badge" class="badge badge-gray">Loading...</span>
+            </div>
+            <div>
+              <span style="opacity: 0.7;">📅 Calendar:</span>
+              <span id="oauth-calendar-badge" class="badge badge-gray">Loading...</span>
+            </div>
+          </div>
+          <div id="blocks-status-list"></div>
+        </div>
+
+        <div id="user-data-section" class="settings-section" style="display: none;">
+          <h3>Available Data</h3>
+          <div id="user-data-content" style="font-size: 0.85rem; line-height: 1.6;"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span id="modal-status" style="color: #9ca3af; font-size: 0.875rem;"></span>
+        <button class="btn-primary" id="modal-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulletin Detail Modal -->
+  <div class="modal" id="bulletin-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="bulletin-modal-title">Bulletin Details</h2>
+        <button class="modal-close" onclick="closeBulletinModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="margin-bottom: 1.5rem;">
+          <h3 style="font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #6b7280;">Bulletin ID</h3>
+          <div id="bulletin-id-display" style="font-family: monospace; font-size: 0.75rem; background: #1f2937; color: #e5e7eb; padding: 0.75rem; border-radius: 0.375rem;"></div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h3 style="font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #6b7280;">Metadata</h3>
+          <div id="bulletin-metadata-display" style="background: #1f2937; color: #e5e7eb; padding: 0.75rem; border-radius: 0.375rem; font-size: 0.875rem;"></div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h3 style="font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #6b7280;">Used Blocks</h3>
+          <div id="bulletin-blocks-display" style="background: #1f2937; padding: 0.75rem; border-radius: 0.375rem; display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+        </div>
+
+        <div>
+          <h3 style="font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #6b7280;">Script</h3>
+          <div id="bulletin-script-preview" class="script-preview"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeBulletinModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State
+    let currentView = 'users';
+    let allUsers = [];
+    let allBulletins = [];
+
+    // Navigation
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const view = item.dataset.view;
+        switchView(view);
+      });
+    });
+
+    function switchView(view) {
+      currentView = view;
+
+      // Update nav
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.toggle('active', item.dataset.view === view);
+      });
+
+      // Update views
+      document.querySelectorAll('.view').forEach(viewEl => {
+        viewEl.classList.toggle('active', viewEl.id === `${view}-view`);
+      });
+
+      // Update title
+      const titles = {
+        'users': 'User List',
+        'bulletins': 'Bulletin Overview',
+        'settings': 'Main Settings'
+      };
+      document.getElementById('page-title').textContent = titles[view];
+
+      // Load data for view
+      if (view === 'users') {
+        loadUsers();
+      } else if (view === 'bulletins') {
+        loadBulletins();
+      }
+    }
+
+    // Refresh button
+    document.getElementById('refresh-btn').addEventListener('click', () => {
+      if (currentView === 'users') {
+        loadUsers();
+      } else if (currentView === 'bulletins') {
+        loadBulletins();
+      }
+    });
+
+    // User Management
+    async function loadUsers() {
+      const tbody = document.querySelector('#users-table tbody');
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 2rem;"><div class="spinner"></div></td></tr>';
+
+      try {
+        const res = await fetch('/admin/users');
+        allUsers = await res.json();
+
+        if (!Array.isArray(allUsers) || allUsers.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><div class="empty-state-icon">👤</div><div class="empty-state-text">No users yet</div><div class="empty-state-subtext">Create your first user to get started</div></div></td></tr>';
+          updateBulletinUserFilter();
+          return;
+        }
+
+        tbody.innerHTML = '';
+        allUsers.forEach(user => {
+          const tr = document.createElement('tr');
+          tr.dataset.userId = user.id;
+
+          const lastBulletin = user.last_bulletin_date
+            ? `${new Date(user.last_bulletin_date).toLocaleDateString()}${user.last_bulletin_time ? ' ' + new Date(user.last_bulletin_time).toLocaleTimeString() : ''}`
+            : 'None';
+
+          const count = typeof user.bulletin_count === 'number' ? user.bulletin_count : 0;
+          const userIdShort = user.id.substring(0, 8);
+
+          tr.innerHTML = `
+            <td><strong>${user.name || 'None'}</strong></td>
+            <td>
+              <div class="user-id-cell">
+                <span class="user-id-text">${userIdShort}...</span>
+                <button class="copy-btn" onclick="event.stopPropagation(); copyUserId('${user.id}', this)" title="Copy full user ID">
+                  📋
+                </button>
+              </div>
+            </td>
+            <td>${user.email}</td>
+            <td>${user.timezone || 'None'}</td>
+            <td>${lastBulletin}</td>
+            <td>${count}</td>
+            <td><span class="badge badge-info">Active</span></td>
+            <td>
+              <button class="btn-secondary btn-sm" onclick="event.stopPropagation(); generateBulletin('${user.id}', this)">Generate</button>
+              <button class="btn-danger btn-sm" onclick="event.stopPropagation(); deleteUser('${user.id}')">Delete</button>
+            </td>
+          `;
+
+          tr.addEventListener('click', () => openUserModal(user.id));
+          tbody.appendChild(tr);
+        });
+
+        updateBulletinUserFilter();
+      } catch (e) {
+        console.error(e);
+        tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><div class="empty-state-icon">⚠️</div><div class="empty-state-text">Error loading users</div></div></td></tr>';
+      }
+    }
+
+    function copyUserId(userId, buttonEl) {
+      navigator.clipboard.writeText(userId).then(() => {
+        const originalText = buttonEl.innerHTML;
+        buttonEl.classList.add('copied');
+        buttonEl.innerHTML = '✓';
+        setTimeout(() => {
+          buttonEl.classList.remove('copied');
+          buttonEl.innerHTML = originalText;
+        }, 2000);
+      }).catch(err => {
+        console.error('Failed to copy:', err);
+        alert('Failed to copy user ID');
+      });
+    }
+
+    async function generateBulletin(userId, buttonEl) {
+      buttonEl.disabled = true;
+      buttonEl.textContent = 'Generating...';
+
+      try {
+        const res = await fetch(`/users/${userId}/generate-today`, { method: 'POST' });
+        const data = await res.json();
+
+        if (!res.ok) {
+          alert('Error: ' + (data.detail || res.status));
+        } else {
+          alert(data.status === 'exists' ? 'Bulletin already exists for today' : 'Bulletin created successfully');
+          loadUsers();
+          if (currentView === 'bulletins') loadBulletins();
+        }
+      } catch (e) {
+        console.error(e);
+        alert('Failed to generate bulletin');
+      } finally {
+        buttonEl.disabled = false;
+        buttonEl.textContent = 'Generate';
+      }
+    }
+
+    window.deleteUser = async function(userId) {
+      if (!confirm('Are you sure you want to delete this user? This action cannot be undone.')) {
+        return;
+      }
+
+      try {
+        const res = await fetch(`/admin/users/${userId}`, { method: 'DELETE' });
+
+        if (!res.ok) {
+          const data = await res.json();
+          alert('Error: ' + (data.detail || res.status));
+        } else {
+          alert('User deleted successfully');
+          loadUsers();
+        }
+      } catch (e) {
+        console.error(e);
+        alert('Failed to delete user');
+      }
+    }
+
+    document.getElementById('new-user-btn').addEventListener('click', openNewUserModal);
+
+    function openNewUserModal() {
+      document.getElementById('modal-title').textContent = 'New User';
+      document.getElementById('user-id').value = '';
+      document.getElementById('user-name').value = '';
+      document.getElementById('user-email').value = '';
+      document.getElementById('user-timezone').value = 'Europe/Amsterdam';
+      document.getElementById('user-bulletin-time').value = '07:30';
+      document.getElementById('user-tone').value = 'calm-energising';
+
+      document.getElementById('user-hosts').value = JSON.stringify([
+        { "id": "host1", "name": "Alex", "role": "primary" },
+        { "id": "host2", "name": "Sam", "role": "cohost" }
+      ], null, 2);
+
+      document.getElementById('user-blocks').value = JSON.stringify([
+        { "id": "intro", "type": "intro", "position": 0, "enabled": true, "prompt": "Create a warm, engaging introduction to the morning bulletin.", "data": {} },
+        { "id": "calendar", "type": "calendar", "position": 1, "enabled": false, "prompt": "Summarize today's calendar events.", "data": { "events": [] } },
+        { "id": "email", "type": "email", "position": 2, "enabled": false, "prompt": "Summarize recent important emails.", "data": { "emails": [] } },
+        { "id": "weather", "type": "weather", "position": 3, "enabled": false, "prompt": "Present the weather forecast.", "data": {} },
+        { "id": "news", "type": "news", "position": 4, "enabled": false, "prompt": "Deliver the top news stories.", "data": {} },
+        { "id": "action_points", "type": "action_points", "position": 5, "enabled": true, "prompt": "Summarize key action items.", "data": {} },
+        { "id": "outro", "type": "outro", "position": 6, "enabled": true, "prompt": "Create a closing message.", "data": {} }
+      ], null, 2);
+
+      document.getElementById('bulletin-settings-section').style.display = 'none';
+      document.getElementById('user-data-section').style.display = 'none';
+      document.getElementById('user-modal').classList.add('active');
+    }
+
+    async function openUserModal(userId) {
+      document.getElementById('modal-title').textContent = 'Edit User';
+      document.getElementById('modal-status').textContent = 'Loading...';
+      document.getElementById('user-modal').classList.add('active');
+
+      try {
+        const res = await fetch(`/admin/users/${userId}`);
+        const data = await res.json();
+
+        document.getElementById('user-id').value = data.id;
+        document.getElementById('user-name').value = data.name || '';
+        document.getElementById('user-email').value = data.email || '';
+        document.getElementById('user-timezone').value = data.timezone || '';
+        document.getElementById('user-bulletin-time').value = data.bulletin_time || '';
+        document.getElementById('user-tone').value = data.tone || '';
+        document.getElementById('user-hosts').value = JSON.stringify(data.hosts || [], null, 2);
+        document.getElementById('user-blocks').value = JSON.stringify(data.blocks || [], null, 2);
+
+        document.getElementById('modal-status').textContent = 'Loaded';
+        displayBulletinSettings(data);
+        fetchUserData(userId);
+      } catch (e) {
+        console.error(e);
+        document.getElementById('modal-status').textContent = 'Error loading user';
+      }
+    }
+
+    function displayBulletinSettings(data) {
+      const section = document.getElementById('bulletin-settings-section');
+      const gmailBadge = document.getElementById('oauth-gmail-badge');
+      const calendarBadge = document.getElementById('oauth-calendar-badge');
+      const blocksList = document.getElementById('blocks-status-list');
+
+      section.style.display = 'block';
+
+      // Gmail OAuth status
+      if (data.oauth_status?.gmail?.connected) {
+        gmailBadge.textContent = data.oauth_status.gmail.is_expired ? 'Expired' : 'Connected';
+        gmailBadge.className = 'badge ' + (data.oauth_status.gmail.is_expired ? 'badge-warning' : 'badge-success');
+      } else {
+        gmailBadge.textContent = 'Not Connected';
+        gmailBadge.className = 'badge badge-gray';
+      }
+
+      // Calendar OAuth status
+      if (data.oauth_status?.calendar?.connected) {
+        calendarBadge.textContent = data.oauth_status.calendar.is_expired ? 'Expired' : 'Connected';
+        calendarBadge.className = 'badge ' + (data.oauth_status.calendar.is_expired ? 'badge-warning' : 'badge-success');
+      } else {
+        calendarBadge.textContent = 'Not Connected';
+        calendarBadge.className = 'badge badge-gray';
+      }
+
+      // Blocks
+      if (data.blocks?.length > 0) {
+        const emojis = {
+          intro: '👋', calendar: '📅', email: '📧', weather: '🌤️',
+          news: '📰', action_points: '✅', outro: '🌅'
+        };
+
+        blocksList.innerHTML = data.blocks.map(block => {
+          const emoji = emojis[block.type] || '📋';
+          const statusClass = block.enabled ? 'badge-success' : 'badge-gray';
+          const statusText = block.enabled ? 'Enabled' : 'Disabled';
+
+          return `
+            <div class="block-item">
+              <div class="block-info">
+                <span class="block-emoji">${emoji}</span>
+                <div>
+                  <div class="block-name">${block.type.replace(/_/g, ' ')}</div>
+                  <div class="block-type">${block.id}</div>
+                </div>
+              </div>
+              <span class="badge ${statusClass}">${statusText}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    async function fetchUserData(userId) {
+      try {
+        const res = await fetch(`/admin/users/${userId}/data`);
+        const data = await res.json();
+
+        const section = document.getElementById('user-data-section');
+        const content = document.getElementById('user-data-content');
+
+        let html = `<div style="margin-bottom: 1rem;"><strong style="color: #22c55e;">📧 Emails:</strong> ${data.emails.count} available</div>`;
+        if (data.emails.count > 0) {
+          html += '<div style="margin-left: 1.5rem; margin-bottom: 1rem;">';
+          data.emails.items.forEach(email => {
+            html += `<div style="margin-bottom: 0.5rem;">• ${email.subject} <span style="opacity: 0.6;">(${email.from})</span></div>`;
+          });
+          html += '</div>';
+        }
+
+        html += `<div><strong style="color: #22c55e;">📅 Calendar:</strong> ${data.calendar.count} events</div>`;
+        if (data.calendar.count > 0) {
+          html += '<div style="margin-left: 1.5rem;">';
+          data.calendar.items.forEach(event => {
+            html += `<div style="margin-bottom: 0.5rem;">• ${event.title} <span style="opacity: 0.6;">(${new Date(event.start_time).toLocaleString()})</span></div>`;
+          });
+          html += '</div>';
+        }
+
+        content.innerHTML = html;
+        section.style.display = 'block';
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeUserModal);
+    document.getElementById('modal-save').addEventListener('click', saveUser);
+
+    function closeUserModal() {
+      document.getElementById('user-modal').classList.remove('active');
+    }
+
+    async function saveUser() {
+      const userId = document.getElementById('user-id').value;
+      document.getElementById('modal-status').textContent = 'Saving...';
+
+      let hosts, blocks;
+      try {
+        hosts = JSON.parse(document.getElementById('user-hosts').value || '[]');
+        blocks = JSON.parse(document.getElementById('user-blocks').value || '[]');
+      } catch (e) {
+        document.getElementById('modal-status').textContent = 'Invalid JSON';
+        return;
+      }
+
+      const payload = {
+        email: document.getElementById('user-email').value,
+        name: document.getElementById('user-name').value,
+        timezone: document.getElementById('user-timezone').value,
+        bulletin_time: document.getElementById('user-bulletin-time').value,
+        tone: document.getElementById('user-tone').value,
+        hosts,
+        blocks
+      };
+
+      try {
+        const url = userId ? `/admin/users/${userId}` : '/users';
+        const method = userId ? 'PUT' : 'POST';
+
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          const data = await res.json();
+          document.getElementById('modal-status').textContent = 'Error: ' + (data.detail || res.status);
+          return;
+        }
+
+        document.getElementById('modal-status').textContent = userId ? 'Saved' : 'Created';
+        loadUsers();
+        setTimeout(closeUserModal, 1000);
+      } catch (e) {
+        console.error(e);
+        document.getElementById('modal-status').textContent = 'Save failed';
+      }
+    }
+
+    // Bulletin Overview
+    function updateBulletinUserFilter() {
+      const select = document.getElementById('bulletin-user-filter');
+      select.innerHTML = '<option value="">All Users</option>';
+      allUsers.forEach(user => {
+        const option = document.createElement('option');
+        option.value = user.id;
+        option.textContent = user.name || user.email;
+        select.appendChild(option);
+      });
+    }
+
+    document.getElementById('bulletin-user-filter').addEventListener('change', loadBulletins);
+
+    async function loadBulletins() {
+      const tbody = document.querySelector('#bulletins-table tbody');
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 2rem;"><div class="spinner"></div></td></tr>';
+
+      const filterUserId = document.getElementById('bulletin-user-filter').value;
+
+      try {
+        // Fetch all bulletins using the new /admin/bulletins endpoint
+        const url = filterUserId
+          ? `/admin/bulletins?user_id=${encodeURIComponent(filterUserId)}`
+          : '/admin/bulletins';
+
+        const res = await fetch(url);
+        if (!res.ok) {
+          throw new Error(`Failed to fetch bulletins: ${res.status}`);
+        }
+
+        const bulletins = await res.json();
+        allBulletins = bulletins;
+
+        if (bulletins.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><div class="empty-state-icon">📋</div><div class="empty-state-text">No bulletins yet</div><div class="empty-state-subtext">Generate your first bulletin to get started</div></div></td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = '';
+        bulletins.forEach(bulletin => {
+          const tr = document.createElement('tr');
+          const blockCount = bulletin.block_count || (bulletin.blocks ? bulletin.blocks.length : 0);
+
+          // Format date from bulletin.date (ISO format)
+          const bulletinDate = bulletin.date ? new Date(bulletin.date).toLocaleDateString() : 'N/A';
+
+          // Format created_at timestamp
+          const createdAt = bulletin.created_at
+            ? new Date(bulletin.created_at).toLocaleString()
+            : 'N/A';
+
+          // Create button with proper event listener to avoid escaping issues
+          const viewButton = document.createElement('button');
+          viewButton.className = 'btn-secondary btn-sm';
+          viewButton.textContent = 'View Script';
+          viewButton.onclick = () => viewBulletinScript(bulletin);
+
+          tr.innerHTML = `
+            <td>${bulletinDate}</td>
+            <td><strong>${bulletin.user_name || bulletin.user_email}</strong></td>
+            <td>${createdAt}</td>
+            <td>${blockCount} blocks</td>
+            <td class="button-cell"></td>
+          `;
+
+          // Add button to the last cell
+          tr.querySelector('.button-cell').appendChild(viewButton);
+
+          tbody.appendChild(tr);
+        });
+      } catch (e) {
+        console.error(e);
+        tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><div class="empty-state-icon">⚠️</div><div class="empty-state-text">Error loading bulletins</div></div></td></tr>';
+      }
+    }
+
+    window.viewBulletinScript = function(bulletin) {
+      // Set bulletin ID
+      document.getElementById('bulletin-id-display').textContent = bulletin.id;
+
+      // Set metadata
+      const metadataContainer = document.getElementById('bulletin-metadata-display');
+      const bulletinDate = bulletin.date ? new Date(bulletin.date).toLocaleDateString() : 'N/A';
+      const createdAt = bulletin.created_at ? new Date(bulletin.created_at).toLocaleString() : 'N/A';
+
+      metadataContainer.innerHTML = `
+        <div style="display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem;">
+          <div style="opacity: 0.7;">User:</div>
+          <div><strong>${bulletin.user_name || bulletin.user_email}</strong></div>
+
+          <div style="opacity: 0.7;">Bulletin Date:</div>
+          <div>${bulletinDate}</div>
+
+          <div style="opacity: 0.7;">Created:</div>
+          <div>${createdAt}</div>
+
+          <div style="opacity: 0.7;">Block Count:</div>
+          <div>${bulletin.block_count || (bulletin.blocks ? bulletin.blocks.length : 0)}</div>
+        </div>
+      `;
+
+      // Set script
+      document.getElementById('bulletin-script-preview').textContent = bulletin.script;
+
+      // Set blocks
+      const blocksContainer = document.getElementById('bulletin-blocks-display');
+      if (bulletin.blocks && bulletin.blocks.length > 0) {
+        const blockEmojis = {
+          intro: '👋', calendar: '📅', email: '📧', weather: '🌤️',
+          news: '📰', action_points: '✅', outro: '🌅'
+        };
+
+        blocksContainer.innerHTML = bulletin.blocks.map(block => {
+          const emoji = blockEmojis[block.type] || '📋';
+          return `<span style="background: #374151; color: #e5e7eb; padding: 0.375rem 0.75rem; border-radius: 0.375rem; font-size: 0.875rem;">${emoji} ${block.type.replace(/_/g, ' ')}</span>`;
+        }).join('');
+      } else {
+        blocksContainer.innerHTML = '<span style="color: #9ca3af; font-size: 0.875rem;">No blocks data</span>';
+      }
+
+      // Show modal
+      document.getElementById('bulletin-modal').classList.add('active');
+    };
+
+    window.closeBulletinModal = function() {
+      document.getElementById('bulletin-modal').classList.remove('active');
+    };
+
+    // Settings
+    document.getElementById('save-settings-btn').addEventListener('click', () => {
+      alert('Global settings saved (this is a placeholder - implement actual saving logic)');
+    });
+
+    // Initialize
+    loadUsers();
+  </script>
+</body>
+</html>
