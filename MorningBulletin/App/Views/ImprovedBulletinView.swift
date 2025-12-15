@@ -162,7 +162,7 @@ struct ImprovedBulletinView: View {
                 ImprovedSettingsView(voiceService: voiceService, userSettings: userSettings, bulletinService: bulletinService, showOnboarding: $showOnboarding)
             }
             .fullScreenCover(isPresented: $showOnboarding) {
-                OnboardingView()
+                OnboardingView(hasCompletedOnboarding: .constant(true))
             }
             .task {
                 await bulletinService.fetchBulletinData(for: selectedDate)
