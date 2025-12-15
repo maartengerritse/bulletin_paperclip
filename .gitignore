@@ -30,3 +30,4 @@ dist/
 *.xcuserstate
 *.xcuserdatad/
 DerivedData/
+.DS_Store
