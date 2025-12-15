@@ -1,7 +1,7 @@
 import Foundation
 import AVFoundation
 
-class VoiceService: ObservableObject {
+class VoiceService: ObservableObject {  
     @Published var availableVoices: [VoiceOption] = []
     @Published var host1Voice: VoiceOption?
     @Published var host2Voice: VoiceOption?
