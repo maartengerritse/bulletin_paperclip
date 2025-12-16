@@ -651,6 +651,10 @@ def generate_today_bulletin(
 # -------------------------------------------------------------------
 @app.get("/users/{user_id}/today")
 def get_today_bulletin(user_id: str, db: Session = Depends(get_db)):
+    """
+    Fetch today's bulletin for a user.
+    Returns simple structure with status, bulletin_id, blocks, and script.
+    """
     # Get user and settings
     user: Optional[User] = db.query(User).filter(User.id == user_id).first()
     if not user or not user.settings:
@@ -664,15 +668,21 @@ def get_today_bulletin(user_id: str, db: Session = Depends(get_db)):
         .first()
     )
 
-    # Build canonical Today JSON structure
-    today_json = build_today_json(
-        user=user,
-        user_settings=user.settings,
-        bulletin=b,
-        target_date=today
-    )
+    # Return simple format matching iOS expectations
+    if not b:
+        return {
+            "status": "none",
+            "bulletin_id": None,
+            "blocks": None,
+            "script": None
+        }
 
-    return today_json
+    return {
+        "status": "ok",
+        "bulletin_id": str(b.id),
+        "blocks": b.blocks,
+        "script": b.script
+    }
 
 
 @app.delete("/users/{user_id}/today")
