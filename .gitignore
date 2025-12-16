@@ -31,3 +31,4 @@ dist/
 *.xcuserdatad/
 DerivedData/
 .DS_Store
+MorningBulletin/build/Logs/.DS_Store
