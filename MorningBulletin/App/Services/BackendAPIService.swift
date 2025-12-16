@@ -284,9 +284,12 @@ struct BulletinResponse: Codable {
     }
 
     init(from decoder: Decoder) throws {
+        // Decode simple format from backend: {status, bulletin_id, blocks, script}
         let container = try decoder.container(keyedBy: CodingKeys.self)
+
         status = try container.decode(String.self, forKey: .status)
         bulletinId = try container.decodeIfPresent(String.self, forKey: .bulletinId)
+        script = try container.decodeIfPresent(String.self, forKey: .script)
 
         // Decode blocks as array of dictionaries
         if let blocksArray = try? container.decode([[String: AnyCodable]].self, forKey: .blocks) {
@@ -296,8 +299,6 @@ struct BulletinResponse: Codable {
         } else {
             blocks = nil
         }
-
-        script = try container.decodeIfPresent(String.self, forKey: .script)
     }
 
     init(status: String, bulletinId: String?, blocks: [[String: Any]]?, script: String?) {
@@ -312,6 +313,7 @@ struct BulletinResponse: Codable {
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(bulletinId, forKey: .bulletinId)
         try container.encodeIfPresent(script, forKey: .script)
+        // Blocks encoding omitted as it contains Any types
     }
 }
 
