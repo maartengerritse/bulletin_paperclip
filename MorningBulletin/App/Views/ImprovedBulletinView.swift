@@ -136,10 +136,22 @@ struct ImprovedBulletinView: View {
 
                         Spacer()
 
-                        Text("No Bulletin available for this day")
-                            .font(.system(size: 17, weight: .regular, design: .serif))
-                            .foregroundColor(Color(red: 0.4, green: 0.4, blue: 0.4))
-                            .padding(.horizontal, 24)
+                        // Contextual empty state
+                        VStack(spacing: 12) {
+                            Image(systemName: emptyStateIcon)
+                                .font(.system(size: 48))
+                                .foregroundColor(Color(red: 0.6, green: 0.6, blue: 0.6))
+
+                            Text(emptyStateTitle)
+                                .font(.system(size: 20, weight: .semibold))
+                                .foregroundColor(Color(red: 0.3, green: 0.3, blue: 0.3))
+
+                            Text(emptyStateMessage)
+                                .font(.system(size: 15, weight: .regular, design: .serif))
+                                .foregroundColor(Color(red: 0.5, green: 0.5, blue: 0.5))
+                                .multilineTextAlignment(.center)
+                                .padding(.horizontal, 48)
+                        }
 
                         Spacer()
                     }
@@ -185,6 +197,40 @@ struct ImprovedBulletinView: View {
                 selectedDate = newDate
             }
         }
+    }
+
+    // MARK: - Empty State Helpers
+    private var emptyStateIcon: String {
+        if selectedDate > Date() {
+            return "calendar.badge.clock"
+        } else if bulletinService.errorMessage != nil {
+            return "exclamationmark.triangle"
+        } else {
+            return "doc.text.magnifyingglass"
+        }
+    }
+
+    private var emptyStateTitle: String {
+        if selectedDate > Date() {
+            return "Future Date"
+        } else if bulletinService.errorMessage != nil {
+            return "Unable to Load"
+        } else {
+            return "No Bulletin"
+        }
+    }
+
+    private var emptyStateMessage: String {
+        if selectedDate > Date() {
+            return "Bulletins are not available for future dates"
+        }
+        if let error = bulletinService.errorMessage {
+            return error
+        }
+        if Calendar.current.isDateInToday(selectedDate) {
+            return "No bulletin has been generated for today yet"
+        }
+        return "No bulletin was generated for this day"
     }
 }
 

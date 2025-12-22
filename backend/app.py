@@ -43,6 +43,29 @@ def get_db():
 
 
 # -------------------------------------------------------------------
+# Timezone helper
+# -------------------------------------------------------------------
+def get_user_local_date(user_settings: UserSettings) -> date:
+    """
+    Get the current date in the user's timezone.
+
+    Args:
+        user_settings: UserSettings object with timezone field
+
+    Returns:
+        date object representing today in user's timezone
+    """
+    from zoneinfo import ZoneInfo
+    try:
+        user_tz = ZoneInfo(user_settings.timezone)
+        user_now = datetime.now(user_tz)
+        return user_now.date()
+    except Exception as e:
+        print(f"Warning: Invalid timezone {user_settings.timezone}, using UTC: {e}")
+        return datetime.now(ZoneInfo("UTC")).date()
+
+
+# -------------------------------------------------------------------
 # Pydantic request models
 # -------------------------------------------------------------------
 class HostModel(BaseModel):
@@ -514,18 +537,7 @@ def generate_today_bulletin(
 
     settings: UserSettings = user.settings
 
-    today = date.today()
-
-    # Delete existing bulletin for today to force regeneration with fresh data
-    existing = (
-        db.query(Bulletin)
-        .filter(Bulletin.user_id == user.id, Bulletin.date == today)
-        .first()
-    )
-    if existing:
-        print(f"Deleting existing bulletin {existing.id} to regenerate with fresh data")
-        db.delete(existing)
-        db.commit()
+    today = get_user_local_date(settings)
 
     # Fetch real data from connected services
     emails_from_api = []
@@ -623,17 +635,34 @@ def generate_today_bulletin(
     print(f"✓ Generated script with {len(script_result.get('blocks', []))} blocks")
     print(f"  Script length: {len(script_result.get('script', ''))} characters")
 
-    # Store new bulletin with INPUT blocks (containing structured data)
-    # The script_result has spoken text, but we need the structured data for the iOS app
-    bulletin = Bulletin(
-        user_id=user.id,
-        date=today,
-        blocks=bulletin_input.get("blocks", []),  # Store INPUT blocks with structured data
-        script=script_result.get("script", ""),    # Store generated script for audio
+    # Upsert: Update existing bulletin or create new one
+    # This ensures we have at most one bulletin per (user_id, date)
+    existing = (
+        db.query(Bulletin)
+        .filter(Bulletin.user_id == user.id, Bulletin.date == today)
+        .first()
     )
-    db.add(bulletin)
-    db.commit()
-    db.refresh(bulletin)
+
+    if existing:
+        print(f"Updating existing bulletin {existing.id} with fresh data")
+        # Update existing bulletin
+        existing.blocks = bulletin_input.get("blocks", [])
+        existing.script = script_result.get("script", "")
+        db.commit()
+        db.refresh(existing)
+        bulletin = existing
+    else:
+        print(f"Creating new bulletin for {today}")
+        # Create new bulletin
+        bulletin = Bulletin(
+            user_id=user.id,
+            date=today,
+            blocks=bulletin_input.get("blocks", []),
+            script=script_result.get("script", ""),
+        )
+        db.add(bulletin)
+        db.commit()
+        db.refresh(bulletin)
 
     print(f"✓ Stored bulletin with {len(bulletin.blocks)} input blocks")
     print(f"  Block types: {[b.get('type') for b in bulletin.blocks]}")
@@ -661,7 +690,7 @@ def get_today_bulletin(user_id: str, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="User or settings not found")
 
     # Get today's bulletin
-    today = date.today()
+    today = get_user_local_date(user.settings)
     b: Optional[Bulletin] = (
         db.query(Bulletin)
         .filter(Bulletin.user_id == user_id, Bulletin.date == today)
@@ -685,10 +714,74 @@ def get_today_bulletin(user_id: str, db: Session = Depends(get_db)):
     }
 
 
+# -------------------------------------------------------------------
+# GET BULLETIN BY SPECIFIC DATE
+# -------------------------------------------------------------------
+@app.get("/users/{user_id}/bulletins/{date}")
+def get_bulletin_by_date(user_id: str, date: str, db: Session = Depends(get_db)):
+    """
+    Fetch bulletin for a specific date (YYYY-MM-DD format).
+    Returns simple structure with status, bulletin_id, blocks, and script.
+    """
+    import datetime
+
+    # Validate user exists
+    user: Optional[User] = db.query(User).filter(User.id == user_id).first()
+    if not user or not user.settings:
+        raise HTTPException(status_code=404, detail="User or settings not found")
+
+    # Parse and validate date
+    try:
+        target_date = datetime.date.fromisoformat(date)
+    except ValueError:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid date format. Expected YYYY-MM-DD"
+        )
+
+    # Don't allow future dates
+    user_today = get_user_local_date(user.settings)
+    if target_date > user_today:
+        return {
+            "status": "future",
+            "bulletin_id": None,
+            "blocks": None,
+            "script": None,
+            "message": "Cannot fetch bulletins for future dates"
+        }
+
+    # Fetch bulletin for the specified date
+    b: Optional[Bulletin] = (
+        db.query(Bulletin)
+        .filter(Bulletin.user_id == user_id, Bulletin.date == target_date)
+        .first()
+    )
+
+    if not b:
+        return {
+            "status": "none",
+            "bulletin_id": None,
+            "blocks": None,
+            "script": None
+        }
+
+    return {
+        "status": "ok",
+        "bulletin_id": str(b.id),
+        "blocks": b.blocks,
+        "script": b.script
+    }
+
+
 @app.delete("/users/{user_id}/today")
 def delete_today_bulletin(user_id: str, db: Session = Depends(get_db)):
     """Delete today's bulletin to allow regeneration"""
-    today = date.today()
+    # Get user and settings for timezone-aware date calculation
+    user: Optional[User] = db.query(User).filter(User.id == user_id).first()
+    if not user or not user.settings:
+        raise HTTPException(status_code=404, detail="User or settings not found")
+
+    today = get_user_local_date(user.settings)
     b: Optional[Bulletin] = (
         db.query(Bulletin)
         .filter(Bulletin.user_id == user_id, Bulletin.date == today)
@@ -845,7 +938,7 @@ def update_block_status(
 # -------------------------------------------------------------------
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "")
 GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET", "")
-GOOGLE_REDIRECT_URI = os.getenv("GOOGLE_REDIRECT_URI", "http://localhost:8000/auth/google/callback")
+GOOGLE_REDIRECT_URI = os.getenv("GOOGLE_REDIRECT_URI", "https://get-bulletin.vercel.app/auth/google/callback")
 
 SCOPES = [
     "openid",

@@ -3,7 +3,9 @@ import Foundation
 // MARK: - API Configuration
 struct APIConfiguration {
     // MARK: - Backend API
-    static let backendBaseURL = "http://127.0.0.1:8000"
+    // For local development, use localhost. For production, use your deployed URL.
+    static let backendBaseURL = "http://localhost:8000"
+    // static let backendBaseURL = "https://get-bulletin.vercel.app" // Production
 
     // MARK: - Google API (legacy - to be removed)
     static let googleClientID = "934457464450-krmoglsd6a024a96no41rpm17mgek7k0.apps.googleusercontent.com"

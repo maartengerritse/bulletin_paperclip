@@ -50,28 +50,28 @@ class BulletinService: ObservableObject {
         isLoading = true
         errorMessage = nil
 
-        // Only show data for today and past days
-        let calendar = Calendar.current
-        if calendar.isDateInToday(date) {
-            if useBackend {
-                // Fetch from backend
-                await fetchBackendBulletinData(for: date)
-            } else if useRealData && googleAuthService.isAuthenticated {
-                // Legacy: Fetch real data from APIs
+        // No data for future dates
+        if date > Date() {
+            bulletinData = nil
+            isLoading = false
+            return
+        }
+
+        if useBackend {
+            // Fetch from backend (supports any past date or today)
+            await fetchBackendBulletinData(for: date)
+        } else if useRealData && googleAuthService.isAuthenticated {
+            // Legacy mode: only today
+            let calendar = Calendar.current
+            if calendar.isDateInToday(date) {
                 await fetchRealBulletinData(for: date)
             } else {
-                // Return placeholder data
-                let data = createPlaceholderData(for: date)
-                bulletinData = data
+                // Past dates with legacy mode: no data
+                bulletinData = nil
                 isLoading = false
             }
-        } else if date < Date() {
-            // Past dates: show placeholder data
-            let data = createPlaceholderData(for: date)
-            bulletinData = data
-            isLoading = false
         } else {
-            // Future dates: no data available
+            // No backend, no auth: no data available
             bulletinData = nil
             isLoading = false
         }
@@ -81,30 +81,28 @@ class BulletinService: ObservableObject {
     private func fetchBackendBulletinData(for date: Date) async {
         // Ensure we have a user ID
         guard let userId = userId, !userId.isEmpty else {
-            // No user ID set, show placeholder data
-            print("No user ID set, using placeholder data")
-            bulletinData = createPlaceholderData(for: date)
+            bulletinData = nil
+            errorMessage = "No user ID configured"
             isLoading = false
             return
         }
 
         do {
-            // Try to fetch existing bulletin
-            if let bulletin = try await backendAPIService.fetchTodayBulletin(userId: userId) {
+            // Try to fetch bulletin for the specified date
+            if let bulletin = try await backendAPIService.fetchBulletinForDate(userId: userId, date: date) {
                 // Parse the bulletin blocks to extract real data
                 print("Fetched bulletin successfully from backend, parsing blocks...")
                 bulletinData = parseBulletinBlocks(bulletin.blocks ?? [], for: date)
                 print("✓ Parsed bulletin data with \(bulletinData?.calendarEvents.count ?? 0) events, \(bulletinData?.emailSummaries.count ?? 0) emails")
             } else {
-                // No bulletin exists, use placeholder
-                print("No bulletin exists for today")
-                bulletinData = createPlaceholderData(for: date)
+                // No bulletin exists for this date
+                print("No bulletin exists for \(date)")
+                bulletinData = nil
             }
         } catch {
             print("Failed to fetch bulletin from backend: \(error)")
-            errorMessage = "Failed to fetch bulletin: \(error.localizedDescription)"
-            // Fallback to placeholder data
-            bulletinData = createPlaceholderData(for: date)
+            errorMessage = "Failed to load bulletin: \(error.localizedDescription)"
+            bulletinData = nil
         }
 
         isLoading = false
@@ -259,38 +257,6 @@ class BulletinService: ObservableObject {
         )
     }
 
-    // MARK: - Create Test User
-    private func createTestUser() async throws -> String {
-        // Create a test user with default settings
-        let email = "test@example.com"
-        let name = "Test User"
-        let timezone = TimeZone.current.identifier
-        let bulletinTime = "07:30"
-        let tone = "neutral"
-        let hosts: [[String: String]] = [
-            ["id": "1", "name": "Emma", "role": "host1"],
-            ["id": "2", "name": "James", "role": "host2"]
-        ]
-        let blocks: [[String: Any]] = [
-            ["id": "greeting", "type": "greeting", "position": 0, "enabled": true],
-            ["id": "weather", "type": "weather", "position": 1, "enabled": true],
-            ["id": "calendar", "type": "calendar", "position": 2, "enabled": true],
-            ["id": "email", "type": "email", "position": 3, "enabled": true],
-            ["id": "news", "type": "news", "position": 4, "enabled": true]
-        ]
-
-        return try await backendAPIService.createUser(
-            email: email,
-            name: name,
-            timezone: timezone,
-            bulletinTime: bulletinTime,
-            tone: tone,
-            hosts: hosts,
-            blocks: blocks
-        )
-    }
-
-
     // MARK: - Fetch Real Bulletin Data
     private func fetchRealBulletinData(for date: Date) async {
         var calendarEvents: [CalendarEvent] = []
@@ -383,96 +349,9 @@ class BulletinService: ObservableObject {
         useRealData = false
         UserDefaults.standard.set(false, forKey: "useRealData")
 
-        // Refresh with placeholder data
+        // Refresh bulletin data
         Task {
             await fetchBulletinData()
         }
-    }
-
-    // MARK: - Placeholder Data
-    private func createPlaceholderData(for date: Date) -> BulletinData {
-        let calendar = Calendar.current
-        let now = date
-
-        // Calendar Events
-        let events = [
-            CalendarEvent(
-                title: "Team Standup",
-                startTime: calendar.date(byAdding: .hour, value: 2, to: now)!,
-                endTime: calendar.date(byAdding: .hour, value: 2, to: now)!.addingTimeInterval(1800),
-                location: "Conference Room A"
-            ),
-            CalendarEvent(
-                title: "Lunch with Sarah",
-                startTime: calendar.date(byAdding: .hour, value: 5, to: now)!,
-                endTime: calendar.date(byAdding: .hour, value: 6, to: now)!,
-                location: "The Garden Café"
-            ),
-            CalendarEvent(
-                title: "Product Review",
-                startTime: calendar.date(byAdding: .hour, value: 7, to: now)!,
-                endTime: calendar.date(byAdding: .hour, value: 8, to: now)!,
-                location: nil
-            )
-        ]
-
-        // Email Summaries
-        let emails = [
-            EmailSummary(
-                from: "James Wilson",
-                subject: "Q4 Budget Proposal",
-                snippet: "Hi team, I've attached the revised budget proposal for Q4. Please review before our meeting tomorrow...",
-                receivedDate: calendar.date(byAdding: .hour, value: -2, to: now)!,
-                isImportant: true
-            ),
-            EmailSummary(
-                from: "Marketing Team",
-                subject: "Campaign Performance Update",
-                snippet: "Great news! Our latest campaign exceeded expectations with a 34% increase in engagement...",
-                receivedDate: calendar.date(byAdding: .hour, value: -5, to: now)!,
-                isImportant: false
-            ),
-            EmailSummary(
-                from: "Sarah Chen",
-                subject: "Re: Project Timeline",
-                snippet: "Thanks for the update. I think we can move the deadline to next Friday if needed...",
-                receivedDate: calendar.date(byAdding: .hour, value: -8, to: now)!,
-                isImportant: false
-            )
-        ]
-
-        // News Articles
-        let news = [
-            NewsArticle(
-                title: "Global Markets Show Strong Recovery",
-                summary: "Stock markets across major economies posted significant gains following positive economic indicators and renewed investor confidence.",
-                source: "Financial Times",
-                publishedDate: calendar.date(byAdding: .hour, value: -3, to: now)!,
-                category: "Business"
-            ),
-            NewsArticle(
-                title: "New Climate Agreement Reached",
-                summary: "World leaders have reached a landmark agreement on climate action, committing to ambitious emission reduction targets.",
-                source: "BBC News",
-                publishedDate: calendar.date(byAdding: .hour, value: -5, to: now)!,
-                category: "World"
-            ),
-            NewsArticle(
-                title: "Tech Innovation Breakthrough",
-                summary: "Researchers announce a major breakthrough in quantum computing that could revolutionize data processing.",
-                source: "The Guardian",
-                publishedDate: calendar.date(byAdding: .hour, value: -7, to: now)!,
-                category: "Technology"
-            )
-        ]
-
-        // Don't include weather in placeholder data (no location available)
-        return BulletinData(
-            date: now,
-            calendarEvents: events,
-            emailSummaries: emails,
-            newsArticles: news,
-            weather: nil
-        )
     }
 }

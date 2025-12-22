@@ -58,27 +58,41 @@ class BackendAPIService {
 
     // MARK: - Bulletin Management
 
-    /// Fetches today's bulletin for a user
-    func fetchTodayBulletin(userId: String) async throws -> BulletinResponse? {
-        let url = URL(string: "\(baseURL)/users/\(userId)/today")!
+    /// Fetches bulletin for a specific date
+    func fetchBulletinForDate(userId: String, date: Date) async throws -> BulletinResponse? {
+        // Format date as YYYY-MM-DD
+        let dateFormatter = ISO8601DateFormatter()
+        dateFormatter.formatOptions = [.withFullDate]
+        let dateString = dateFormatter.string(from: date)
+
+        let url = URL(string: "\(baseURL)/users/\(userId)/bulletins/\(dateString)")!
 
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
 
         let (data, response) = try await URLSession.shared.data(for: request)
 
-        guard let httpResponse = response as? HTTPURLResponse,
-              httpResponse.statusCode == 200 else {
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw BackendAPIError.invalidResponse
+        }
+
+        guard httpResponse.statusCode == 200 else {
             throw BackendAPIError.fetchBulletinFailed
         }
 
         let result = try JSONDecoder().decode(BulletinResponse.self, from: data)
 
-        if result.status == "none" {
+        // Return nil for "none" or "future" status
+        if result.status == "none" || result.status == "future" {
             return nil
         }
 
         return result
+    }
+
+    /// Fetches today's bulletin for a user (convenience method)
+    func fetchTodayBulletin(userId: String) async throws -> BulletinResponse? {
+        return try await fetchBulletinForDate(userId: userId, date: Date())
     }
 
     /// Generates today's bulletin for a user
