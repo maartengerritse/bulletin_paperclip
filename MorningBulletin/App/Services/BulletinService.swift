@@ -136,8 +136,12 @@ class BulletinService: ObservableObject {
         var newsArticles: [NewsArticle] = []
         var weather: WeatherInfo?
 
+        // Create multiple date formatters to handle different ISO8601 formats
         let dateFormatter = ISO8601DateFormatter()
         dateFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+
+        let dateFormatterNoFractional = ISO8601DateFormatter()
+        dateFormatterNoFractional.formatOptions = [.withInternetDateTime]
 
         for block in blocks {
             guard let type = block["type"] as? String,
@@ -155,9 +159,20 @@ class BulletinService: ObservableObject {
                            let startTimeStr = eventDict["start_time"] as? String,
                            let endTimeStr = eventDict["end_time"] as? String {
 
-                            let startTime = dateFormatter.date(from: startTimeStr) ?? Date()
-                            let endTime = dateFormatter.date(from: endTimeStr) ?? Date()
+                            // Try parsing with both formatters
+                            let startTime = dateFormatter.date(from: startTimeStr)
+                                         ?? dateFormatterNoFractional.date(from: startTimeStr)
+                                         ?? Date()
+                            let endTime = dateFormatter.date(from: endTimeStr)
+                                       ?? dateFormatterNoFractional.date(from: endTimeStr)
+                                       ?? Date()
                             let location = eventDict["location"] as? String
+
+                            print("  📅 Parsing event: \(title)")
+                            print("    Start time string: \(startTimeStr)")
+                            print("    Parsed start time: \(startTime)")
+                            print("    End time string: \(endTimeStr)")
+                            print("    Parsed end time: \(endTime)")
 
                             calendarEvents.append(CalendarEvent(
                                 title: title,
@@ -179,7 +194,9 @@ class BulletinService: ObservableObject {
                            let snippet = emailDict["snippet"] as? String,
                            let receivedDateStr = emailDict["date"] as? String {
 
-                            let receivedDate = dateFormatter.date(from: receivedDateStr) ?? Date()
+                            let receivedDate = dateFormatter.date(from: receivedDateStr)
+                                            ?? dateFormatterNoFractional.date(from: receivedDateStr)
+                                            ?? Date()
                             let isImportant = emailDict["is_important"] as? Bool ?? false
 
                             emailSummaries.append(EmailSummary(
@@ -203,7 +220,9 @@ class BulletinService: ObservableObject {
                            let publishedDateStr = articleDict["published_at"] as? String,
                            let category = articleDict["category"] as? String {
 
-                            let publishedDate = dateFormatter.date(from: publishedDateStr) ?? Date()
+                            let publishedDate = dateFormatter.date(from: publishedDateStr)
+                                             ?? dateFormatterNoFractional.date(from: publishedDateStr)
+                                             ?? Date()
 
                             newsArticles.append(NewsArticle(
                                 title: title,

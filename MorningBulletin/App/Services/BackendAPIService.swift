@@ -56,6 +56,29 @@ class BackendAPIService {
         return result.userId
     }
 
+    /// Updates user's name and email
+    func updateUserProfile(userId: String, name: String, email: String) async throws {
+        let url = URL(string: "\(baseURL)/users/\(userId)/profile")!
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "PATCH"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+
+        let body: [String: Any] = [
+            "name": name,
+            "email": email
+        ]
+
+        request.httpBody = try JSONSerialization.data(withJSONObject: body)
+
+        let (_, response) = try await URLSession.shared.data(for: request)
+
+        guard let httpResponse = response as? HTTPURLResponse,
+              httpResponse.statusCode == 200 else {
+            throw BackendAPIError.updateUserFailed
+        }
+    }
+
     // MARK: - Bulletin Management
 
     /// Fetches bulletin for a specific date
@@ -509,6 +532,7 @@ enum BackendAPIError: LocalizedError {
     case oauthStartFailed
     case fetchBlocksFailed
     case updateBlockFailed
+    case updateUserFailed
 
     var errorDescription: String? {
         switch self {
@@ -528,6 +552,8 @@ enum BackendAPIError: LocalizedError {
             return "Failed to fetch blocks from backend"
         case .updateBlockFailed:
             return "Failed to update block status"
+        case .updateUserFailed:
+            return "Failed to update user profile"
         }
     }
 }

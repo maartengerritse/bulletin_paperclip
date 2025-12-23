@@ -61,6 +61,25 @@ struct ImprovedSettingsView: View {
                         let impact = UIImpactFeedbackGenerator(style: .medium)
                         impact.impactOccurred()
                         userSettings.save()
+
+                        // Update backend with new name/email
+                        if let userId = UserDefaults.standard.string(forKey: "backendUserId"),
+                           !userId.isEmpty,
+                           !userSettings.name.isEmpty {
+                            Task {
+                                do {
+                                    try await bulletinService.backendAPIService.updateUserProfile(
+                                        userId: userId,
+                                        name: userSettings.name,
+                                        email: userSettings.email
+                                    )
+                                    print("✓ Updated user profile on backend")
+                                } catch {
+                                    print("Failed to update user profile on backend: \(error)")
+                                }
+                            }
+                        }
+
                         dismiss()
                     }
                     .foregroundColor(Color(red: 0.2, green: 0.2, blue: 0.2))
@@ -358,12 +377,14 @@ struct GeneralTab: View {
             if let savedUserId = UserDefaults.standard.string(forKey: "backendUserId") {
                 userIdInput = savedUserId
 
-                // Fetch user details to get the name
+                // Fetch user details to populate name and email
                 Task {
                     do {
                         let userDetails = try await bulletinService.backendAPIService.fetchUserDetails(userId: savedUserId)
                         await MainActor.run {
                             userName = userDetails.name
+                            userSettings.name = userDetails.name
+                            userSettings.email = userDetails.email
                         }
                     } catch {
                         print("Failed to fetch user details: \(error)")
@@ -374,9 +395,24 @@ struct GeneralTab: View {
                 fetchTodaysBulletin()
             }
         }
-        .onChange(of: userIdInput) { _ in
-            // Fetch bulletin when user ID changes
-            fetchTodaysBulletin()
+        .onChange(of: userIdInput) { newValue in
+            // Fetch bulletin and user details when user ID changes
+            if !newValue.isEmpty {
+                fetchTodaysBulletin()
+
+                Task {
+                    do {
+                        let userDetails = try await bulletinService.backendAPIService.fetchUserDetails(userId: newValue)
+                        await MainActor.run {
+                            userName = userDetails.name
+                            userSettings.name = userDetails.name
+                            userSettings.email = userDetails.email
+                        }
+                    } catch {
+                        print("Failed to fetch user details: \(error)")
+                    }
+                }
+            }
         }
     }
 

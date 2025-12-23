@@ -100,6 +100,10 @@ class UserAdminUpdate(BaseModel):
     hosts: List[HostModel]
     blocks: List[BlockConfig]
 
+class UserProfileUpdate(BaseModel):
+    name: str
+    email: str
+
 class GenerateBulletinRequest(BaseModel):
     latitude: Optional[float] = None
     longitude: Optional[float] = None
@@ -404,6 +408,34 @@ def update_user_detail(
     db.commit()
 
     return {"status": "ok"}
+
+
+@app.patch("/users/{user_id}/profile")
+def update_user_profile(
+    user_id: str,
+    payload: UserProfileUpdate,
+    db: Session = Depends(get_db),
+):
+    """Update user's name and email"""
+    user: Optional[User] = db.query(User).filter(User.id == user_id).first()
+    if not user or not user.settings:
+        raise HTTPException(status_code=404, detail="User or settings not found")
+
+    # Update user email
+    user.email = payload.email
+
+    # Update user name in settings
+    user.settings.name = payload.name
+
+    db.commit()
+    db.refresh(user)
+    db.refresh(user.settings)
+
+    return {
+        "status": "ok",
+        "name": user.settings.name,
+        "email": user.email
+    }
 
 
 @app.delete("/admin/users/{user_id}")
